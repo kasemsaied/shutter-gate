@@ -220,6 +220,7 @@ footer h4{color:#fff;font-size:17px;font-weight:900;margin:0 0 14px}
 footer p{font-weight:600;line-height:1.85;font-size:14.5px;margin:0}
 footer a{display:block;padding:7px 0;font-weight:700;font-size:14.5px;min-height:36px}
 footer a:hover{color:#ffb27d}
+footer .foot-text{display:block;padding:7px 0;font-weight:700;font-size:14.5px;min-height:36px}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
 .cta-band{margin-top:64px;background:linear-gradient(120deg,#ff7d2e,var(--orange) 55%,var(--orange-d));border-radius:24px;padding:42px 48px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;box-shadow:0 24px 48px rgba(242,106,27,.35)}
 .cta-band h2{margin:0 0 6px;font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.35}
@@ -674,7 +675,7 @@ footer a.active{color:#ffb27d}
       <p data-en="3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia" data-ar="3110 الجمعية الصناعية، الرياض 12871، المملكة العربية السعودية">3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia</p>
       <a href="tel:+966114469020" dir="ltr" style="text-align:start">+966 11 446 9020</a>
       <a href="mailto:sales@shutter-gate.com">sales@shutter-gate.com</a>
-      <a href="https://shutter-gate.com" target="_blank" rel="noopener">shutter-gate.com</a>
+      <span class="foot-text">shutter-gate.com</span>
     </div>
   </div>
   <div class="foot-bottom">
@@ -933,7 +934,7 @@ function render(){
     {icon:'pin',label:{en:'Head office',ar:'المكتب الرئيسي'},html:'<span class="v">'+(LANG==='ar'?'3110 الجمعية الصناعية، الرياض 12871، المملكة العربية السعودية':'3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia')+'</span>'},
     {icon:'phone',label:{en:'Phone',ar:'الهاتف'},html:'<a href="tel:+966114469020" dir="ltr">+966 11 446 9020</a>'},
     {icon:'mail',label:{en:'Email',ar:'البريد الإلكتروني'},html:'<a href="mailto:sales@shutter-gate.com">sales@shutter-gate.com</a>'},
-    {icon:'globe',label:{en:'Website',ar:'الموقع الإلكتروني'},html:'<a href="https://shutter-gate.com" target="_blank" rel="noopener">shutter-gate.com</a>'},
+    {icon:'globe',label:{en:'Website',ar:'الموقع الإلكتروني'},html:'<span class="v">shutter-gate.com</span>'},
     {icon:'clock',label:{en:'Working days',ar:'أيام العمل'},html:'<span class="v">'+(LANG==='ar'?'السبت – الخميس':'Saturday – Thursday')+'</span>'}
   ];
   el('contact-rows').innerHTML=rows.map(function(r){
