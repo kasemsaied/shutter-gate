@@ -545,6 +545,117 @@ a.partner{cursor:pointer}
   *,*::before,*::after{transition:none!important}
   .card:hover,.why-item:hover,.wa-float:hover,.org-pillar:hover,.branch-act:hover,.branch-pin:hover,.project-badge:hover{transform:none}
 }
+
+/* ---------- search + downloads + careers + faq ---------- */
+.header .wrap{max-width:1280px;gap:16px}
+.topbar .wrap{max-width:1280px;gap:10px}
+.topbar{font-size:12.5px}
+.top-links a{padding:5px 9px;gap:6px}
+nav.main a{padding:10px 8px}
+.top-links{display:flex;gap:2px;align-items:center;flex:none}
+.top-links a{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-weight:800;color:#dbe8f8;min-height:30px;white-space:nowrap;transition:background .25s ease,color .25s ease}
+.top-links a svg{flex:none;color:#ffb27d}
+.top-links a:hover{background:rgba(255,255,255,.13);color:#fff}
+.top-links a.active{background:var(--orange);color:#fff}
+.top-links a.active svg{color:#fff}
+.top-links a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.search-btn{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;transition:transform .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.search-btn:hover{border-color:var(--orange);color:var(--orange-d);transform:translateY(-2px);box-shadow:0 10px 20px rgba(242,106,27,.28)}
+.search-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media(max-width:1400px){.header .wrap{gap:12px}nav.main a{padding:10px 7px;font-size:14px}.header .btn{padding:10px 14px;font-size:14.5px}}
+@media(max-width:1180px){.search-btn{margin-inline-start:auto}.burger{margin-inline-start:0}}
+@media(max-width:1120px){.top-links{display:none}}
+@media(max-width:400px){.brand-name strong{font-size:15px}.search-btn{width:42px;height:42px}.burger{width:42px}}
+.mobile-menu .mm-search{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid #edf2f8;padding:13px 6px;font-weight:800;font-size:16.5px;color:var(--ink);min-height:48px;text-align:start}
+.mobile-menu .mm-search svg{color:var(--orange-d);flex:none}
+.card{scroll-margin-top:calc(var(--head-h) + 18px)}
+details.faq-item,section[id],.gal-group{scroll-margin-top:calc(var(--head-h) + 18px)}
+.search-flash{animation:searchFlash 2.4s ease}
+@keyframes searchFlash{0%,55%{box-shadow:0 0 0 4px rgba(242,106,27,.85),0 22px 44px rgba(242,106,27,.35)}100%{box-shadow:var(--shadow)}}
+/* search overlay */
+.search-overlay{position:fixed;inset:0;z-index:300;display:none}
+.search-overlay.open{display:block}
+.search-backdrop{position:absolute;inset:0;background:rgba(5,18,36,.74);backdrop-filter:blur(6px)}
+.search-panel{position:relative;width:min(780px,calc(100% - 32px));margin:92px auto 24px;background:#fff;border-radius:22px;box-shadow:0 34px 80px rgba(5,18,36,.45);display:flex;flex-direction:column;max-height:calc(100dvh - 124px);overflow:hidden;animation:searchIn .28s ease}
+@keyframes searchIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.search-bar{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #e8eff8;background:linear-gradient(180deg,#fbfdff,#f2f6fb)}
+.search-bar>svg{flex:none;color:var(--orange-d)}
+.search-bar input{flex:1;min-width:0;border:0;background:transparent;font-size:19px;font-weight:800;color:var(--navy);min-height:44px;outline:none}
+.search-bar input::placeholder{color:#8aa0ba;font-weight:700}
+.search-kbd{flex:none;font-size:12px;font-weight:900;color:var(--muted);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:3px 8px;background:#fff}
+.search-close{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:19px;font-weight:900;line-height:1;transition:all .25s ease}
+.search-close:hover{border-color:var(--orange);color:var(--orange-d);transform:rotate(90deg)}
+.search-body{overflow-y:auto;padding:16px 16px 20px;overscroll-behavior:contain}
+.search-hint{margin:2px 6px 14px;color:var(--muted);font-weight:700;font-size:14.5px;line-height:1.75}
+.search-chips{display:flex;gap:9px;flex-wrap:wrap;margin:0 6px 8px}
+.search-chips button{border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;min-height:42px;transition:all .25s ease}
+.search-chips button:hover{border-color:var(--orange);color:var(--orange-d);transform:translateY(-2px)}
+.search-group{margin:18px 6px 8px;display:flex;align-items:baseline;gap:10px}
+.search-group h3{margin:0;font-size:14px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange-d)}
+[dir="rtl"] .search-group h3{letter-spacing:0;font-size:15px}
+.search-group span{font-weight:800;color:var(--muted);font-size:13px}
+.search-result{display:flex;align-items:center;gap:15px;width:100%;text-align:start;background:#fff;border:1px solid transparent;border-radius:16px;padding:11px 12px;min-height:72px;transition:background .2s ease,border-color .2s ease}
+.search-result:hover,.search-result.active{background:#fff4ec;border-color:#f6c9a8}
+.search-result .thumb{width:56px;height:56px;flex:none;border-radius:13px;background:#f2f6fb;border:1px solid #e8eff8;display:grid;place-items:center;overflow:hidden;color:var(--navy)}
+.search-result .thumb img{width:100%;height:100%;object-fit:cover}
+.search-result .thumb.contain img{object-fit:contain;padding:5px;background:#fff}
+.search-result .txt{flex:1;min-width:0}
+.search-result b{display:block;font-size:16.5px;font-weight:900;color:var(--navy);line-height:1.4}
+.search-result small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin-top:2px}
+.search-result .go{flex:none;color:var(--orange-d);font-weight:900;font-size:18px}
+[dir="rtl"] .search-result .go{transform:scaleX(-1)}
+.search-empty{padding:34px 20px;text-align:center;color:var(--muted);font-weight:700;line-height:1.85}
+.search-empty b{display:block;color:var(--navy);font-size:19px;font-weight:900;margin-bottom:6px}
+@media(max-width:760px){
+  .search-panel{margin:76px auto 14px;max-height:calc(100dvh - 104px);border-radius:18px}
+  .search-bar{padding:13px 14px;gap:9px}.search-bar input{font-size:17px}.search-kbd{display:none}
+  .search-body{padding:12px 10px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .search-result{gap:12px;padding:10px}.search-result .thumb{width:48px;height:48px}
+}
+/* downloads */
+.dl-partners{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.dl-partner{display:flex;align-items:center;gap:18px;padding:18px 22px}
+.dl-partner .logo{width:132px;height:52px;flex:none;display:flex;align-items:center;justify-content:center}
+.dl-partner .logo img{max-height:50px;max-width:132px;object-fit:contain}
+.dl-partner h3{margin:0;font-size:17.5px;font-weight:900;color:var(--navy);line-height:1.35}
+.dl-partner p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.6}
+.dl-partner .visit{margin-inline-start:auto;flex:none;font-weight:900;color:var(--orange-d);font-size:14.5px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+a.dl-partner:hover .visit{text-decoration:underline}
+@media(max-width:860px){.dl-partners{grid-template-columns:1fr}}
+@media(max-width:480px){.dl-partner{flex-wrap:wrap}.dl-partner .visit{margin-inline-start:0}}
+/* careers */
+.career-card{padding:28px 26px}
+.career-card .ic{width:54px;height:54px;border-radius:15px;background:linear-gradient(145deg,#eef4fc,#fdf0e6);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:16px}
+.career-card h3{margin:0 0 8px;font-size:19px;font-weight:900;color:var(--navy);line-height:1.4}
+.career-card p{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.8}
+.role-card{padding:26px;display:flex;flex-direction:column;gap:8px}
+.role-card .chip{align-self:flex-start}
+.role-card h3{margin:2px 0 0;font-size:18.5px;font-weight:900;color:var(--navy);line-height:1.45}
+.role-card p{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.8;flex:1}
+.apply-band{margin-top:44px;background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,#07162c);border-radius:24px;padding:42px 46px;color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 48px rgba(10,31,60,.32)}
+.apply-band::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(242,106,27,.30),rgba(242,106,27,0) 65%);top:-230px;inset-inline-end:-120px}
+.apply-band>*{position:relative;z-index:1}
+.apply-band h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.35}
+.apply-band p{margin:0 0 24px;color:#c4d6ec;font-weight:600;font-size:16px;line-height:1.85;max-width:820px}
+.apply-acts{display:flex;gap:13px;flex-wrap:wrap}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 10px 22px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1ebe5b;transform:translateY(-2px)}
+.apply-note{margin:20px 0 0!important;font-size:14.5px!important;color:#a9c0dd!important}
+@media(max-width:760px){.apply-band{padding:30px 24px}.apply-acts .btn{width:100%}}
+/* faq */
+.faq-list{max-width:920px}
+.faq-item{margin-bottom:14px;overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 24px;font-size:17.5px;font-weight:900;color:var(--navy);line-height:1.5;min-height:64px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .q{flex:1}
+.faq-item summary .chev{flex:none;width:36px;height:36px;border-radius:50%;background:#fff1e7;color:var(--orange-d);display:grid;place-items:center;transition:transform .3s ease,background .3s ease}
+.faq-item[open] summary .chev{transform:rotate(180deg);background:var(--orange);color:#fff}
+.faq-item summary:hover{color:var(--orange-d)}
+.faq-item summary:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.faq-a{padding:0 24px 22px;color:var(--muted);font-weight:600;font-size:15.5px;line-height:1.9}
+.faq-a a{color:var(--orange-d);font-weight:900}
+.faq-a a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.search-panel{animation:none}.search-flash{animation:none;box-shadow:0 0 0 4px rgba(242,106,27,.85)}}
 </style>
 </head>
 <body>
@@ -566,6 +677,11 @@ a.partner{cursor:pointer}
   <div class="topbar"><div class="wrap">
     <div class="cities"><b data-en="Shutter Gate Trading Company" data-ar="شركة بوابة الشتر للتجارة">Shutter Gate Trading Company</b>
       <span data-en=" · Riyadh · Jeddah · Dammam · Madinah · Qassim · Dubai" data-ar=" · الرياض · جدة · الدمام · المدينة المنورة · القصيم · دبي"> · Riyadh · Jeddah · Dammam · Madinah · Qassim · Dubai</span></div>
+    <nav class="top-links" aria-label="More">
+      <a href="#downloads" data-nav="downloads"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg><span data-en="Downloads" data-ar="التنزيلات">Downloads</span></a>
+      <a href="#careers" data-nav="careers"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5M3 13h18"/></svg><span data-en="Careers" data-ar="الوظائف">Careers</span></a>
+      <a href="#faq" data-nav="faq"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg><span data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</span></a>
+    </nav>
     <div class="social-row" aria-label="Social media"><a class="soc" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك" title="Facebook / فيسبوك"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M10.125 23.852V15.542H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.309a12 12 0 0 1-3.749 0z"/></svg></a><span class="soc soc-off" role="img" aria-disabled="true" aria-label="Instagram — coming soon / قريباً" title="Instagram — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="url(#ig-top)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="TikTok — coming soon / قريباً" title="TikTok — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#000"/><g transform="translate(3.4 3.4) scale(.72)"><path fill="#25f4ee" transform="translate(-.8 .6)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/><path fill="#fe2c55" transform="translate(.8 -.6)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></g></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="LinkedIn — coming soon / قريباً" title="LinkedIn — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="3.6" fill="#0a66c2"/><circle cx="7.4" cy="7.6" r="1.65" fill="#fff"/><rect x="5.95" y="10.3" width="2.9" height="7.7" fill="#fff"/><path fill="#fff" d="M11 18v-7.7h2.75v1.05c.52-.8 1.42-1.3 2.62-1.3 2.02 0 3.23 1.32 3.23 3.72V18h-2.9v-3.85c0-1.12-.42-1.82-1.42-1.82-1 0-1.58.68-1.58 1.82V18z"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="YouTube — coming soon / قريباً" title="YouTube — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="4.6" width="21.6" height="14.8" rx="4.2" fill="#ff0000"/><path fill="#fff" d="M10 9.1v5.8l5.2-2.9z"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="X — coming soon / قريباً" title="X — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#000"/><g transform="translate(5 5) scale(.585)"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></g></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="Snapchat — coming soon / قريباً" title="Snapchat — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#fffc00"/><path fill="#fff" stroke="#111" stroke-width=".85" stroke-linejoin="round" d="M12 5.1c2.45 0 4.05 1.72 4.05 4.15 0 .92.13 1.82.42 2.62l1.5 1.02c.42.29.32 1.02-.18 1.2l-1.42.5c-.3.62-.82 1.04-1.52 1.22-.5.13-.92.4-1.32.7-.44.33-1.02.33-1.46 0-.4-.3-.82-.57-1.32-.7-.7-.18-1.22-.6-1.52-1.22l-1.42-.5c-.5-.18-.6-.91-.18-1.2l1.5-1.02c.29-.8.42-1.7.42-2.62C7.95 6.82 9.55 5.1 12 5.1z"/></svg></span></div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="lang-en" class="on">EN</button>
@@ -578,6 +694,7 @@ a.partner{cursor:pointer}
       <span class="brand-name"><strong data-en="Shutter Gate" data-ar="بوابة الشتر">Shutter Gate</strong><span data-en="Trading Company" data-ar="شركة للتجارة">Trading Company</span></span>
     </a>
     <nav class="main" id="main-nav"></nav>
+    <button class="search-btn" id="search-open" type="button" aria-label="Search" title="Search (Ctrl+K)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg></button>
     <a class="btn btn-outline" href="#prequalification" data-nav="prequalification"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-en="Prequalification" data-ar="ملف التأهيل">Prequalification</span></a>
     <a class="btn btn-orange" href="#contact" data-en="Request a quote" data-ar="اطلب عرض سعر">Request a quote</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -1104,6 +1221,159 @@ a.partner{cursor:pointer}
      data-ar="المعاينة بالأعلى تعرض كل صفحات الملف — حمّل ملف PDF فقط عندما تحتاجه لمناقصة أو طلب تسجيل مورّدين.">The preview above shows every page of the file — download the PDF only when you need it for a tender or vendor-registration submission.</p>
 </div></section>
 </div><!-- /view prequalification -->
+
+<!-- ============ VIEW: DOWNLOADS ============ -->
+<div class="view" data-view="downloads">
+<section id="downloads"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker" data-en="Downloads" data-ar="التنزيلات">Downloads</span>
+    <h2 data-en="Company files, ready for your tender file" data-ar="ملفات الشركة، جاهزة لملف المناقصة">Company files, ready for your tender file</h2>
+    <p data-en="Prequalification, company profile, organizational structure and product pictures — everything consultants, contractors and procurement teams ask us for, in one place."
+       data-ar="ملف التأهيل وملف الشركة والهيكل التنظيمي وصور المنتجات — كل ما يطلبه الاستشاريون والمقاولون وفرق المشتريات، في مكان واحد.">Prequalification, company profile, organizational structure and product pictures — everything consultants, contractors and procurement teams ask us for, in one place.</p>
+  </div>
+  <div class="doc-grid" style="margin-top:0">
+    <article class="card doc-card" data-sid="dl-prequal">
+      <span class="chip" style="align-self:flex-start" data-en="Current tender file · 2026" data-ar="ملف المناقصات الحالي · 2026">Current tender file · 2026</span>
+      <h3 data-en="Prequalification 2026" data-ar="ملف التأهيل 2026">Prequalification 2026</h3>
+      <p data-en="For tenders, vendor registration and project approval — our story since 2012, eight branches, international agencies, product scope and reference projects. Read all 23 pages on this site, or download the PDF."
+         data-ar="للمناقصات وتسجيل المورّدين واعتماد المشاريع — قصتنا منذ 2012، وفروعنا الثمانية، ووكالاتنا الدولية، ونطاق منتجاتنا ومشاريعنا المرجعية. اقرأ الصفحات الـ23 على هذا الموقع، أو حمّل ملف PDF.">For tenders, vendor registration and project approval — our story since 2012, eight branches, international agencies, product scope and reference projects. Read all 23 pages on this site, or download the PDF.</p>
+      <div class="acts">
+        <a class="btn btn-orange" href="#prequalification" data-en="View prequalification" data-ar="عرض ملف التأهيل">View prequalification</a>
+        <a class="btn btn-outline" href="#" data-pdf-link="02fd7029" download="Shutter-Gate-Prequalification-2026.pdf" data-en="Download PDF" data-ar="تحميل الملف">Download PDF</a>
+        <span class="file-meta" data-en="PDF · 23 pages · 620 KB" data-ar="PDF · 23 صفحة · 620 كيلوبايت">PDF · 23 pages · 620 KB</span>
+      </div>
+    </article>
+    <article class="card doc-card" data-sid="dl-profile">
+      <span class="chip navy" style="align-self:flex-start" data-en="Brochure · 2022 edition" data-ar="بروشور · إصدار 2022">Brochure · 2022 edition</span>
+      <h3 data-en="Company Profile / brochure" data-ar="ملف الشركة / البروشور">Company Profile / brochure</h3>
+      <p data-en="Our company profile brochure — who we are, our products, branches and partners, in a 21-page illustrated file."
+         data-ar="بروشور ملف الشركة — من نحن ومنتجاتنا وفروعنا وشركاؤنا، في ملف مصوّر من 21 صفحة.">Our company profile brochure — who we are, our products, branches and partners, in a 21-page illustrated file.</p>
+      <div class="acts">
+        <a class="btn btn-navy" href="https://shutter4.shutter-gate.com/wp-content/uploads/2022/02/ShutterGate-Profile.pdf" target="_blank" rel="noopener" data-en="View brochure" data-ar="عرض البروشور">View brochure</a>
+        <a class="btn btn-outline" href="https://shutter4.shutter-gate.com/wp-content/uploads/2022/02/ShutterGate-Profile.pdf" target="_blank" rel="noopener" data-en="Download PDF" data-ar="تحميل الملف">Download PDF</a>
+        <span class="file-meta" data-en="PDF · 21 pages · 6.5 MB" data-ar="PDF · 21 صفحة · 6.5 ميغابايت">PDF · 21 pages · 6.5 MB</span>
+      </div>
+    </article>
+    <article class="card doc-card" data-sid="dl-org">
+      <span class="chip" style="align-self:flex-start" data-en="Organization" data-ar="التنظيم">Organization</span>
+      <h3 data-en="Organizational structure" data-ar="الهيكل التنظيمي">Organizational structure</h3>
+      <p data-en="One executive leadership and four integrated sectors — Operations, Technical &amp; Engineering, Commercial and Corporate Support — across all eight branches. View the chart on the About page, or download it as a picture file for your submission."
+         data-ar="قيادة تنفيذية واحدة وأربعة قطاعات متكاملة — العمليات، والقطاع الفني والهندسي، والقطاع التجاري، والخدمات المساندة — عبر الفروع الثمانية. اعرض المخطط في صفحة من نحن، أو حمّله كملف صورة لتقديمك.">One executive leadership and four integrated sectors — Operations, Technical &amp; Engineering, Commercial and Corporate Support — across all eight branches. View the chart on the About page, or download it as a picture file for your submission.</p>
+      <div class="acts">
+        <a class="btn btn-navy" href="#about" data-scroll-target="org-structure" data-en="View org chart" data-ar="عرض الهيكل التنظيمي">View org chart</a>
+        <a class="btn btn-outline" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjgwIiBoZWlnaHQ9IjEyNDAiIHZpZXdCb3g9IjAgMCAxNjgwIDEyNDAiIGZvbnQtZmFtaWx5PSJDYWlybywgQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiI+CjxyZWN0IHdpZHRoPSIxNjgwIiBoZWlnaHQ9IjEyNDAiIGZpbGw9IiNlZWYzZmEiLz4KPHJlY3Qgd2lkdGg9IjE2ODAiIGhlaWdodD0iMTUwIiBmaWxsPSIjMGExZjNjIi8+CjxyZWN0IHk9IjE1MCIgd2lkdGg9IjE2ODAiIGhlaWdodD0iOCIgZmlsbD0iI2YyNmExYiIvPgo8dGV4dCB4PSI3MCIgeT0iNzIiIGZvbnQtc2l6ZT0iNDYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiPlNodXR0ZXIgR2F0ZSBUcmFkaW5nIENvbXBhbnk8L3RleHQ+Cjx0ZXh0IHg9IjcwIiB5PSIxMjAiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmIyN2QiPk9yZ2FuaXphdGlvbmFsIFN0cnVjdHVyZTwvdGV4dD4KPHRleHQgeD0iMTYxMCIgeT0iNzIiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJlbmQiPti02LHZg9ipINio2YjYp9io2Kkg2KfZhNi02KrYsSDZhNmE2KrYrNin2LHYqTwvdGV4dD4KPHRleHQgeD0iMTYxMCIgeT0iMTIwIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZiMjdkIiB0ZXh0LWFuY2hvcj0iZW5kIj7Yp9mE2YfZitmD2YQg2KfZhNiq2YbYuNmK2YXZijwvdGV4dD4KPHJlY3QgeD0iNTEwIiB5PSIxOTYiIHdpZHRoPSI2NjAiIGhlaWdodD0iMTA0IiByeD0iMTgiIGZpbGw9IiMwYTFmM2MiLz4KPHRleHQgeD0iODQwIiB5PSIyNDIiIGZvbnQtc2l6ZT0iMzYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hbmFnaW5nIERpcmVjdG9yIC8gQ0VPPC90ZXh0Pgo8dGV4dCB4PSI4NDAiIHk9IjI4MiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmYjI3ZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+2KfZhNmF2K/ZitixINin2YTYudin2YUgLyDYp9mE2LHYptmK2LMg2KfZhNiq2YbZgdmK2LDZijwvdGV4dD4KPHJlY3QgeD0iODM4IiB5PSIzMDAiIHdpZHRoPSI0IiBoZWlnaHQ9IjM0IiBmaWxsPSIjZjI2YTFiIi8+CjxyZWN0IHg9IjUxMCIgeT0iMzM0IiB3aWR0aD0iNjYwIiBoZWlnaHQ9IjEwNCIgcng9IjE4IiBmaWxsPSIjZmZmMWU3IiBzdHJva2U9IiNmNmM5YTgiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI4NDAiIHk9IjM3OCIgZm9udC1zaXplPSIzMSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RXhlY3V0aXZlIE9mZmljZSAmYW1wOyBCdXNpbmVzcyBPcGVyYXRpb25zPC90ZXh0Pgo8dGV4dCB4PSI4NDAiIHk9IjQxNCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2Q0NTQwZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+2KfZhNmF2YPYqtioINin2YTYqtmG2YHZitiw2Yog2YjYudmF2YTZitin2Kog2KfZhNij2LnZhdin2YQ8L3RleHQ+CjxyZWN0IHg9IjgzOCIgeT0iNDM4IiB3aWR0aD0iNCIgaGVpZ2h0PSIzMCIgZmlsbD0iI2ZmYzM5YiIvPgo8cmVjdCB4PSIyMjUiIHk9IjQ2OCIgd2lkdGg9IjEyMzAiIGhlaWdodD0iNCIgZmlsbD0iI2YyNmExYiIvPgo8cmVjdCB4PSIyMjMiIHk9IjQ2OCIgd2lkdGg9IjQiIGhlaWdodD0iMzQiIGZpbGw9IiNmZmMzOWIiLz4KPHJlY3QgeD0iNjMzIiB5PSI0NjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjM0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9IjEwNDMiIHk9IjQ2OCIgd2lkdGg9IjQiIGhlaWdodD0iMzQiIGZpbGw9IiNmZmMzOWIiLz4KPHJlY3QgeD0iMTQ1MyIgeT0iNDY4IiB3aWR0aD0iNCIgaGVpZ2h0PSIzNCIgZmlsbD0iI2ZmYzM5YiIvPgo8cGF0aCBkPSJNNjAgNTIwIGExOCAxOCAwIDAgMSAxOC0xOCBoMjk0IGExOCAxOCAwIDAgMSAxOCAxOCB2NjIgaC0zMzAgeiIgZmlsbD0iI2YyNmExYiIvPgo8dGV4dCB4PSIyMjUiIHk9IjU0MCIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+T3BlcmF0aW9uczwvdGV4dD4KPHRleHQgeD0iMjI1IiB5PSI1NzAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmQ5YzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtin2YTYudmF2YTZitin2Ko8L3RleHQ+CjxyZWN0IHg9IjYwIiB5PSI1ODIiIHdpZHRoPSIzMzAiIGhlaWdodD0iNTc4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkN2UxZWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI3NiIgeT0iNTk2IiB3aWR0aD0iMjk4IiBoZWlnaHQ9IjU4IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjIyNSIgeT0iNjM0IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5PcGVyYXRpb25zIERpcmVjdG9yPC90ZXh0Pgo8cmVjdCB4PSIyMjMiIHk9IjY1NCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmMzOWIiLz4KPHJlY3QgeD0iNzYiIHk9IjY2OCIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI4NCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIyMjUiIHk9IjcwMiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVnaW9uYWwgT3BlcmF0aW9uczwvdGV4dD4KPHRleHQgeD0iMjI1IiB5PSI3MzYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hbmFnZXI8L3RleHQ+CjxyZWN0IHg9IjIyMyIgeT0iNzUyIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmYzM5YiIvPgo8cmVjdCB4PSI3NiIgeT0iNzY2IiB3aWR0aD0iMjk4IiBoZWlnaHQ9IjU4IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjIyNSIgeT0iODA0IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EaXN0cmljdCBNYW5hZ2VyczwvdGV4dD4KPHJlY3QgeD0iMjIzIiB5PSI4MjQiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9Ijc2IiB5PSI4MzgiIHdpZHRoPSIyOTgiIGhlaWdodD0iMTEyIiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjIyNSIgeT0iODY5IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CcmFuY2ggTWFuYWdlcnM8L3RleHQ+Cjx0ZXh0IHg9IjIyNSIgeT0iOTAzIiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjNGQ1ZDc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SaXlhZGggwrcgSmVkZGFoIMK3IERhbW1hbTwvdGV4dD4KPHRleHQgeD0iMjI1IiB5PSI5MzciIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM0ZDVkNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlFhc3NpbSDCtyBNYWRpbmFoIMK3IER1YmFpPC90ZXh0Pgo8cmVjdCB4PSIyMjMiIHk9Ijk1MCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmMzOWIiLz4KPHJlY3QgeD0iNzYiIHk9Ijk2NCIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI4NCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIyMjUiIHk9Ijk5OCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UHJvamVjdCBNYW5hZ2VycyAvPC90ZXh0Pgo8dGV4dCB4PSIyMjUiIHk9IjEwMzIiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNpdGUgRW5naW5lZXJzPC90ZXh0Pgo8cmVjdCB4PSIyMjMiIHk9IjEwNDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9Ijc2IiB5PSIxMDYyIiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjIyNSIgeT0iMTA5NiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW5zdGFsbGF0aW9uICZhbXA7PC90ZXh0Pgo8dGV4dCB4PSIyMjUiIHk9IjExMzAiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1haW50ZW5hbmNlIFRlYW1zPC90ZXh0Pgo8cGF0aCBkPSJNNDcwIDUyMCBhMTggMTggMCAwIDEgMTgtMTggaDI5NCBhMTggMTggMCAwIDEgMTggMTggdjYyIGgtMzMwIHoiIGZpbGw9IiMxMDI5NGUiLz4KPHRleHQgeD0iNjM1IiB5PSI1NDAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRlY2huaWNhbCAmYW1wOyBFbmdpbmVlcmluZzwvdGV4dD4KPHRleHQgeD0iNjM1IiB5PSI1NzAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmQ5YzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtin2YTZgdmG2Yog2YjYp9mE2YfZhtiv2LPZijwvdGV4dD4KPHJlY3QgeD0iNDcwIiB5PSI1ODIiIHdpZHRoPSIzMzAiIGhlaWdodD0iNTA0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkN2UxZWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI0ODYiIHk9IjU5NiIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI4NCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MzUiIHk9IjYzMCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VGVjaG5pY2FsICZhbXA7PC90ZXh0Pgo8dGV4dCB4PSI2MzUiIHk9IjY2NCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RW5naW5lZXJpbmcgRGlyZWN0b3I8L3RleHQ+CjxyZWN0IHg9IjYzMyIgeT0iNjgwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmYzM5YiIvPgo8cmVjdCB4PSI0ODYiIHk9IjY5NCIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI4NCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MzUiIHk9IjcyOCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RGVzaWduICZhbXA7PC90ZXh0Pgo8dGV4dCB4PSI2MzUiIHk9Ijc2MiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2hvcCBEcmF3aW5nczwvdGV4dD4KPHJlY3QgeD0iNjMzIiB5PSI3NzgiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9IjQ4NiIgeT0iNzkyIiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjYzNSIgeT0iODI2IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UZWNobmljYWwgU3VibWl0dGFsczwvdGV4dD4KPHRleHQgeD0iNjM1IiB5PSI4NjAiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPiZhbXA7IEFwcHJvdmFsczwvdGV4dD4KPHJlY3QgeD0iNjMzIiB5PSI4NzYiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9IjQ4NiIgeT0iODkwIiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjYzNSIgeT0iOTI0IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UZXN0aW5nICZhbXA7PC90ZXh0Pgo8dGV4dCB4PSI2MzUiIHk9Ijk1OCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q29tbWlzc2lvbmluZzwvdGV4dD4KPHJlY3QgeD0iNjMzIiB5PSI5NzQiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9IjQ4NiIgeT0iOTg4IiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjYzNSIgeT0iMTAyMiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UHJvZHVjdCBEZXZlbG9wbWVudDwvdGV4dD4KPHRleHQgeD0iNjM1IiB5PSIxMDU2IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4mYW1wOyBDb21wbGlhbmNlPC90ZXh0Pgo8cGF0aCBkPSJNODgwIDUyMCBhMTggMTggMCAwIDEgMTgtMTggaDI5NCBhMTggMTggMCAwIDEgMTggMTggdjYyIGgtMzMwIHoiIGZpbGw9IiMxMDI5NGUiLz4KPHRleHQgeD0iMTA0NSIgeT0iNTQwIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db21tZXJjaWFsPC90ZXh0Pgo8dGV4dCB4PSIxMDQ1IiB5PSI1NzAiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmQ5YzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtin2YTYqtis2KfYsdmKPC90ZXh0Pgo8cmVjdCB4PSI4ODAiIHk9IjU4MiIgd2lkdGg9IjMzMCIgaGVpZ2h0PSI1NTAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2Q3ZTFlZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9Ijg5NiIgeT0iNTk2IiB3aWR0aD0iMjk4IiBoZWlnaHQ9IjU4IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjEwNDUiIHk9IjYzNCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q29tbWVyY2lhbCBEaXJlY3RvcjwvdGV4dD4KPHJlY3QgeD0iMTA0MyIgeT0iNjU0IiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmYzM5YiIvPgo8cmVjdCB4PSI4OTYiIHk9IjY2OCIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI1OCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMDQ1IiB5PSI3MDYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNhbGVzIERpcmVjdG9yPC90ZXh0Pgo8cmVjdCB4PSIxMDQzIiB5PSI3MjYiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9Ijg5NiIgeT0iNzQwIiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjEwNDUiIHk9Ijc3NCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVnaW9uYWwgU2FsZXM8L3RleHQ+Cjx0ZXh0IHg9IjEwNDUiIHk9IjgwOCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TWFuYWdlcnM8L3RleHQ+CjxyZWN0IHg9IjEwNDMiIHk9IjgyNCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmMzOWIiLz4KPHJlY3QgeD0iODk2IiB5PSI4MzgiIHdpZHRoPSIyOTgiIGhlaWdodD0iODQiIHJ4PSIxMyIgZmlsbD0iI2YyZjZmYiIgc3Ryb2tlPSIjZTJlYmY1IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTA0NSIgeT0iODcyIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5LZXkgQWNjb3VudDwvdGV4dD4KPHRleHQgeD0iMTA0NSIgeT0iOTA2IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NYW5hZ2VtZW50PC90ZXh0Pgo8cmVjdCB4PSIxMDQzIiB5PSI5MjIiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9Ijg5NiIgeT0iOTM2IiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjEwNDUiIHk9Ijk3MCIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VGVuZGVyaW5nICZhbXA7PC90ZXh0Pgo8dGV4dCB4PSIxMDQ1IiB5PSIxMDA0IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QcmljaW5nIFRlYW08L3RleHQ+CjxyZWN0IHg9IjEwNDMiIHk9IjEwMjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9Ijg5NiIgeT0iMTAzNCIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI4NCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMDQ1IiB5PSIxMDY4IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NYXJrZXRpbmcgJmFtcDsgTWFya2V0PC90ZXh0Pgo8dGV4dCB4PSIxMDQ1IiB5PSIxMTAyIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JbnRlbGxpZ2VuY2U8L3RleHQ+CjxwYXRoIGQ9Ik0xMjkwIDUyMCBhMTggMTggMCAwIDEgMTgtMTggaDI5NCBhMTggMTggMCAwIDEgMTggMTggdjYyIGgtMzMwIHoiIGZpbGw9IiMxMDI5NGUiLz4KPHRleHQgeD0iMTQ1NSIgeT0iNTQwIiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db3Jwb3JhdGUgU3VwcG9ydDwvdGV4dD4KPHRleHQgeD0iMTQ1NSIgeT0iNTcwIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZkOWMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7Yp9mE2K7Yr9mF2KfYqiDYp9mE2YXYs9in2YbYr9ipPC90ZXh0Pgo8cmVjdCB4PSIxMjkwIiB5PSI1ODIiIHdpZHRoPSIzMzAiIGhlaWdodD0iNDUyIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkN2UxZWUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxMzA2IiB5PSI1OTYiIHdpZHRoPSIyOTgiIGhlaWdodD0iODQiIHJ4PSIxMyIgZmlsbD0iI2YyZjZmYiIgc3Ryb2tlPSIjZTJlYmY1IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTQ1NSIgeT0iNjMwIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GaW5hbmNlIERpcmVjdG9yPC90ZXh0Pgo8dGV4dCB4PSIxNDU1IiB5PSI2NjQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM0ZDVkNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFjY291bnRzIMK3IFRyZWFzdXJ5IMK3IFRheDwvdGV4dD4KPHJlY3QgeD0iMTQ1MyIgeT0iNjgwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxNCIgZmlsbD0iI2ZmYzM5YiIvPgo8cmVjdCB4PSIxMzA2IiB5PSI2OTQiIHdpZHRoPSIyOTgiIGhlaWdodD0iODQiIHJ4PSIxMyIgZmlsbD0iI2YyZjZmYiIgc3Ryb2tlPSIjZTJlYmY1IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTQ1NSIgeT0iNzI4IiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TdXBwbHkgQ2hhaW4gJmFtcDs8L3RleHQ+Cjx0ZXh0IHg9IjE0NTUiIHk9Ijc2MiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UHJvY3VyZW1lbnQgRGlyZWN0b3I8L3RleHQ+CjxyZWN0IHg9IjE0NTMiIHk9Ijc3OCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmMzOWIiLz4KPHJlY3QgeD0iMTMwNiIgeT0iNzkyIiB3aWR0aD0iMjk4IiBoZWlnaHQ9Ijg0IiByeD0iMTMiIGZpbGw9IiNmMmY2ZmIiIHN0cm9rZT0iI2UyZWJmNSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjE0NTUiIHk9IjgyNiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzBhMWYzYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UUhTRSAmYW1wOyBDb21wbGlhbmNlPC90ZXh0Pgo8dGV4dCB4PSIxNDU1IiB5PSI4NjAiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRpcmVjdG9yPC90ZXh0Pgo8cmVjdCB4PSIxNDUzIiB5PSI4NzYiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9IjEzMDYiIHk9Ijg5MCIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI1OCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxNDU1IiB5PSI5MjgiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMwYTFmM2MiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkhSICZhbXA7IEFkbWluaXN0cmF0aW9uPC90ZXh0Pgo8cmVjdCB4PSIxNDUzIiB5PSI5NDgiIHdpZHRoPSI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZmZjMzliIi8+CjxyZWN0IHg9IjEzMDYiIHk9Ijk2MiIgd2lkdGg9IjI5OCIgaGVpZ2h0PSI1OCIgcng9IjEzIiBmaWxsPSIjZjJmNmZiIiBzdHJva2U9IiNlMmViZjUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxNDU1IiB5PSIxMDAwIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSIjMGExZjNjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JVCAmYW1wOyBEaWdpdGFsIFN5c3RlbXM8L3RleHQ+Cjx0ZXh0IHg9Ijg0MCIgeT0iMTE5NiIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzRkNWQ3NSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RWlnaHQgYnJhbmNoZXMg4oCUIHNldmVuIGluIFNhdWRpIEFyYWJpYSArIER1YmFpIMK3IFNpbmNlIDIwMTIgwrcgc2h1dHRlci1nYXRlLmNvbTwvdGV4dD4KPHRleHQgeD0iODQwIiB5PSIxMjI4IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjNGQ1ZDc1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7Yq9mF2KfZhtmK2Kkg2YHYsdmI2Lkg4oCUINiz2KjYudipINmB2Yog2KfZhNmF2YXZhNmD2KkgKyDYr9io2Yo8L3RleHQ+Cjwvc3ZnPg==" download="shutter-gate-org-chart.svg" data-en="Download chart" data-ar="تحميل المخطط">Download chart</a>
+        <span class="file-meta" data-en="SVG picture · English / Arabic" data-ar="صورة SVG · إنجليزي / عربي">SVG picture · English / Arabic</span>
+      </div>
+    </article>
+    <article class="card doc-card" data-sid="dl-pictures">
+      <span class="chip navy" style="align-self:flex-start" data-en="Product pictures" data-ar="صور المنتجات">Product pictures</span>
+      <h3 data-en="Product &amp; gallery pictures" data-ar="صور المنتجات والمعرض">Product &amp; gallery pictures</h3>
+      <p data-en="Every product, accessory and gallery picture on this site has its own Download button — save the exact picture you need for a submittal, BOQ or project file, straight from its card."
+         data-ar="لكل صورة منتج وإكسسوار ومعرض على هذا الموقع زر تحميل خاص بها — احفظ الصورة التي تحتاجها بالضبط لتقديم فني أو جدول كميات أو ملف مشروع، مباشرة من بطاقتها.">Every product, accessory and gallery picture on this site has its own Download button — save the exact picture you need for a submittal, BOQ or project file, straight from its card.</p>
+      <div class="acts">
+        <a class="btn btn-orange" href="#products" data-en="Browse products" data-ar="تصفح المنتجات">Browse products</a>
+        <a class="btn btn-outline" href="#gallery" data-en="Open gallery" data-ar="افتح المعرض">Open gallery</a>
+        <span class="file-meta" data-en="JPG pictures · download from each card" data-ar="صور JPG · التحميل من كل بطاقة">JPG pictures · download from each card</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="sec-head" style="margin-top:56px;margin-bottom:6px">
+    <span class="kicker" data-en="Partner websites" data-ar="مواقع الشركاء">Partner websites</span>
+    <h2 data-en="Our international partners, online" data-ar="شركاؤنا الدوليون، على الإنترنت">Our international partners, online</h2>
+    <p data-en="Catalogues and technical information from the manufacturers behind our systems — each card opens the partner's official website."
+       data-ar="كتالوجات ومعلومات فنية من المصنّعين الذين تقف علاماتهم خلف أنظمتنا — كل بطاقة تفتح الموقع الرسمي للشريك.">Catalogues and technical information from the manufacturers behind our systems — each card opens the partner's official website.</p>
+  </div>
+  <div class="dl-partners" id="dl-partners"></div>
+
+  <div class="cta-band">
+    <div>
+      <h2 data-en="Need a file we have not listed?" data-ar="تحتاج ملفاً غير مذكور هنا؟">Need a file we have not listed?</h2>
+      <p data-en="Tell us what your tender or submittal needs and our team will help." data-ar="أخبرنا بما تحتاجه مناقصتك أو تقديمك الفني وسيساعدك فريقنا.">Tell us what your tender or submittal needs and our team will help.</p>
+    </div>
+    <a class="btn btn-white" href="#contact" data-en="Contact us" data-ar="تواصل معنا">Contact us</a>
+  </div>
+</div></section>
+</div><!-- /view downloads -->
+
+<!-- ============ VIEW: CAREERS ============ -->
+<div class="view" data-view="careers">
+<section id="careers"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker" data-en="Careers" data-ar="الوظائف">Careers</span>
+    <h2 data-en="Build your career with Shutter Gate" data-ar="ابنِ مسيرتك المهنية مع بوابة الشتر">Build your career with Shutter Gate</h2>
+    <p data-en="More than 100 employees across eight branches — seven in Saudi Arabia plus Dubai — supplying, installing and supporting shutter, aluminium and automation systems since 2012. As our branch network grows, so do the opportunities to grow with it."
+       data-ar="أكثر من 100 موظف عبر ثمانية فروع — سبعة في المملكة إضافة إلى دبي — يورّدون ويركّبون ويدعمون أنظمة الشتر والألمنيوم والأتمتة منذ 2012. ومع نمو شبكة فروعنا، تنمو فرص التطور معها.">More than 100 employees across eight branches — seven in Saudi Arabia plus Dubai — supplying, installing and supporting shutter, aluminium and automation systems since 2012. As our branch network grows, so do the opportunities to grow with it.</p>
+  </div>
+  <div class="grid g4">
+    <article class="card career-card">
+      <span class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d4540d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <h3 data-en="Eight branches, real growth" data-ar="ثمانية فروع ونمو حقيقي">Eight branches, real growth</h3>
+      <p data-en="From our Riyadh head office in 2012 to Jeddah, Dammam, Qassim, Madinah and Dubai — a network that keeps expanding, with regional, district and branch management layers to grow into."
+         data-ar="من مكتبنا الرئيسي في الرياض عام 2012 إلى جدة والدمام والقصيم والمدينة المنورة ودبي — شبكة تواصل التوسع، بطبقات إدارة إقليمية ومناطق وفروع تتطور فيها.">From our Riyadh head office in 2012 to Jeddah, Dammam, Qassim, Madinah and Dubai — a network that keeps expanding, with regional, district and branch management layers to grow into.</p>
+    </article>
+    <article class="card career-card">
+      <span class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d4540d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></span>
+      <h3 data-en="International brands" data-ar="علامات دولية">International brands</h3>
+      <p data-en="Exclusive agencies and authorised distributorships for 10 international partners from Germany, France, Italy, Spain, Greece and China — products you can stand behind."
+         data-ar="وكالات حصرية وتوزيع معتمد لعشرة شركاء دوليين من ألمانيا وفرنسا وإيطاليا وإسبانيا واليونان والصين — منتجات تفتخر بتمثيلها.">Exclusive agencies and authorised distributorships for 10 international partners from Germany, France, Italy, Spain, Greece and China — products you can stand behind.</p>
+    </article>
+    <article class="card career-card">
+      <span class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d4540d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+      <h3 data-en="Technical depth" data-ar="عمق فني">Technical depth</h3>
+      <p data-en="Design and shop drawings, technical submittals, testing and commissioning, installation and maintenance — engineering work on airports, palaces, hospitals and hotels."
+         data-ar="تصميم ومخططات تنفيذية وتقديمات فنية واختبار وتشغيل وتركيب وصيانة — أعمال هندسية في مطارات وقصور ومستشفيات وفنادق.">Design and shop drawings, technical submittals, testing and commissioning, installation and maintenance — engineering work on airports, palaces, hospitals and hotels.</p>
+    </article>
+    <article class="card career-card">
+      <span class="ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#d4540d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.8-3.2 3-4.8 6-4.8s5.2 1.6 6 4.8M16.5 5.6a3.5 3.5 0 0 1 0 5.8M18.6 15.5c1.6.7 2.6 2.2 3 4.5"/></svg></span>
+      <h3 data-en="One integrated team" data-ar="فريق واحد متكامل">One integrated team</h3>
+      <p data-en="Operations, Technical &amp; Engineering and Commercial sectors, backed by central Finance, Supply Chain, QHSE, HR &amp; Administration and IT — clear structure, clear support."
+         data-ar="قطاعات العمليات والفني والهندسي والتجاري، بدعم مركزي من المالية وسلاسل الإمداد والجودة والسلامة والموارد البشرية وتقنية المعلومات — هيكل واضح ودعم واضح.">Operations, Technical &amp; Engineering and Commercial sectors, backed by central Finance, Supply Chain, QHSE, HR &amp; Administration and IT — clear structure, clear support.</p>
+    </article>
+  </div>
+
+  <div class="sec-head" style="margin-top:56px">
+    <span class="kicker" data-en="Typical roles" data-ar="الأدوار المعتادة">Typical roles</span>
+    <h2 data-en="Where people join us" data-ar="أين ينضم إلينا الناس">Where people join us</h2>
+    <p data-en="The roles our branches and head office recruit for as the network grows. Specific current openings are not listed on this page — send your CV for the role and city that fit you, and we will keep it for matching opportunities."
+       data-ar="الأدوار التي توظّف فيها فروعنا ومكتبنا الرئيسي مع نمو الشبكة. لا تُدرج الوظائف الشاغرة الحالية في هذه الصفحة — أرسل سيرتك الذاتية للدور والمدينة المناسبين لك، وسنحتفظ بها للفرص المناسبة.">The roles our branches and head office recruit for as the network grows. Specific current openings are not listed on this page — send your CV for the role and city that fit you, and we will keep it for matching opportunities.</p>
+  </div>
+  <div class="grid g3" id="careers-roles"></div>
+
+  <div class="apply-band" data-sid="careers-apply">
+    <h2 data-en="Apply with your CV" data-ar="قدّم بسيرتك الذاتية">Apply with your CV</h2>
+    <p data-en="Email your CV to sales@shutter-gate.com with the role and city in the subject line — for example “CV — Sales — Jeddah” — and a short note about your experience. You can also reach us on WhatsApp. Please attach your CV as a PDF or Word file."
+       data-ar="أرسل سيرتك الذاتية إلى sales@shutter-gate.com مع ذكر الدور والمدينة في عنوان الرسالة — مثل «سيرة ذاتية — مبيعات — جدة» — ونبذة قصيرة عن خبرتك. ويمكنك أيضاً التواصل معنا عبر واتساب. يُرجى إرفاق السيرة الذاتية كملف PDF أو Word.">Email your CV to sales@shutter-gate.com with the role and city in the subject line — for example “CV — Sales — Jeddah” — and a short note about your experience. You can also reach us on WhatsApp. Please attach your CV as a PDF or Word file.</p>
+    <div class="apply-acts">
+      <a class="btn btn-orange" id="careers-mail" href="mailto:sales@shutter-gate.com?subject=CV%20%E2%80%94%20Shutter%20Gate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-en="Email your CV" data-ar="أرسل سيرتك بالبريد">Email your CV</span></a>
+      <a class="btn btn-wa" id="careers-wa" href="https://wa.me/966553075340" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#sg-whatsapp"></use></svg><span data-en="WhatsApp us" data-ar="تواصل عبر واتساب">WhatsApp us</span></a>
+      <a class="btn btn-ghost" href="#about" data-scroll-target="org-structure" data-en="See our structure" data-ar="اطّلع على هيكلنا">See our structure</a>
+    </div>
+    <p class="apply-note" data-en="Working days: Saturday – Thursday. Head office: 3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia."
+       data-ar="أيام العمل: السبت – الخميس. المكتب الرئيسي: 3110 الجمعية الصناعية، الرياض 12871، المملكة العربية السعودية.">Working days: Saturday – Thursday. Head office: 3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia.</p>
+  </div>
+</div></section>
+</div><!-- /view careers -->
+
+<!-- ============ VIEW: FAQ ============ -->
+<div class="view" data-view="faq">
+<section id="faq"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</span>
+    <h2 data-en="Questions, answered" data-ar="أسئلة وإجاباتها">Questions, answered</h2>
+    <p data-en="Branches, products, quotations, installation, warranty and documents — the questions contractors, fabricators and homeowners ask us most."
+       data-ar="الفروع والمنتجات وعروض الأسعار والتركيب والضمان والمستندات — الأسئلة الأكثر تكراراً من المقاولين والمصنّعين وأصحاب المنازل.">Branches, products, quotations, installation, warranty and documents — the questions contractors, fabricators and homeowners ask us most.</p>
+  </div>
+  <div class="faq-list" id="faq-list"></div>
+  <div class="cta-band">
+    <div>
+      <h2 data-en="Still have a question?" data-ar="لا يزال لديك سؤال؟">Still have a question?</h2>
+      <p data-en="Call +966 11 446 9020, Saturday to Thursday — or message us on WhatsApp any time." data-ar="اتصل على ‎+966 11 446 9020‎ من السبت إلى الخميس — أو راسلنا عبر واتساب في أي وقت.">Call +966 11 446 9020, Saturday to Thursday — or message us on WhatsApp any time.</p>
+    </div>
+    <a class="btn btn-white" href="#contact" data-en="Contact us" data-ar="تواصل معنا">Contact us</a>
+  </div>
+</div></section>
+</div><!-- /view faq -->
 </main>
 
 <footer><div class="wrap">
@@ -1134,6 +1404,21 @@ a.partner{cursor:pointer}
 
 <a class="wa-float js-wa" href="https://wa.me/966553075340?text=Hello%20Shutter%20Gate%2C%20I%20would%20like%20to%20ask%20about%20your%20products%20/%20request%20a%20quote." target="_blank" rel="noopener" aria-label="Chat with Shutter Gate on WhatsApp — تحدث مع بوابة الشتر على واتساب"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.54 6.052 3.203a9.825 9.825 0 0 1 3.827 6.713c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
 
+
+<div class="search-overlay" id="search-overlay">
+  <div class="search-backdrop" id="search-backdrop"></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <h2 id="search-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Search</h2>
+    <div class="search-bar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>
+      <input id="search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search products, branches, projects…" aria-label="Search">
+      <span class="search-kbd" aria-hidden="true">Esc</span>
+      <button class="search-close" id="search-close" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="search-body" id="search-body"></div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer">
   <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
   <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption>
@@ -1154,6 +1439,11 @@ var NAV=[
  {id:'projects',en:'Projects',ar:'المشاريع'},
  {id:'branches',en:'Branches',ar:'الفروع'},
  {id:'contact',en:'Contact',ar:'تواصل معنا'}
+];
+var NAV_EXTRA=[
+ {id:'downloads',en:'Downloads',ar:'التنزيلات'},
+ {id:'careers',en:'Careers',ar:'الوظائف'},
+ {id:'faq',en:'FAQ',ar:'الأسئلة الشائعة'}
 ];
 
 var TRUST=[
@@ -1500,6 +1790,67 @@ function dlLink(img,name){
   return '<a class="dl-link" href="'+img+'" download="shutter-gate-'+slug(name)+'.jpg" aria-label="'+(LANG==='ar'?'تحميل الصورة':'Download picture')+'">'+DL_ICON+(LANG==='ar'?'تحميل':'Download')+'</a>';
 }
 
+
+var ROLES=[
+ {chip:{en:'Commercial',ar:'القطاع التجاري'},en:'Sales & key accounts',ar:'المبيعات والحسابات الرئيسية',
+  den:'Showroom and project sales, key-account management, tendering and pricing — serving contractors, fabricators, developers and homeowners.',
+  dar:'مبيعات المعارض والمشاريع، وإدارة الحسابات الرئيسية، والمناقصات والتسعير — لخدمة المقاولين والمصنّعين والمطوّرين وأصحاب المنازل.'},
+ {chip:{en:'Operations',ar:'العمليات'},en:'Branch operations & showrooms',ar:'عمليات الفروع والمعارض',
+  den:'Branch and district management, showroom service and warehouse operations across Riyadh, Jeddah, Dammam, Qassim, Madinah and Dubai.',
+  dar:'إدارة الفروع والمناطق، وخدمة المعارض، وعمليات المستودعات في الرياض وجدة والدمام والقصيم والمدينة المنورة ودبي.'},
+ {chip:{en:'Operations',ar:'العمليات'},en:'Installation & maintenance',ar:'التركيب والصيانة',
+  den:'Site installation, programming, maintenance and after-sales teams for shutters, automatic doors and automation systems.',
+  dar:'فرق تركيب وبرمجة وصيانة وخدمة ما بعد بيع في المواقع لأنظمة الشتر والأبواب الأوتوماتيكية والأتمتة.'},
+ {chip:{en:'Technical & Engineering',ar:'الفني والهندسي'},en:'Technical & engineering',ar:'الفني والهندسي',
+  den:'Design and shop drawings, technical submittals and approvals, testing and commissioning, product development and compliance.',
+  dar:'التصميم والمخططات التنفيذية، والتقديمات الفنية والاعتمادات، والاختبار والتشغيل، وتطوير المنتجات والامتثال.'},
+ {chip:{en:'Corporate Support',ar:'الخدمات المساندة'},en:'Supply chain & warehouse',ar:'سلاسل الإمداد والمستودعات',
+  den:'Procurement, import, stock control and distribution keeping 8,200 m² of showrooms and warehouses in Saudi Arabia supplied.',
+  dar:'المشتريات والاستيراد ومراقبة المخزون والتوزيع، لإبقاء 8,200 م² من المعارض والمستودعات في المملكة مموّنة.'},
+ {chip:{en:'Corporate Support',ar:'الخدمات المساندة'},en:'Finance, HR, admin & IT',ar:'المالية والموارد البشرية والإدارة وتقنية المعلومات',
+  den:'Accounts, treasury and tax, QHSE and compliance, HR and administration, and IT and digital systems supporting every sector.',
+  dar:'الحسابات والخزينة والضرائب، والجودة والسلامة والامتثال، والموارد البشرية والإدارة، وتقنية المعلومات والأنظمة الرقمية لدعم كل قطاع.'}
+];
+
+var FAQ=[
+ {en:'Which areas do you serve?',ar:'ما المناطق التي تخدمونها؟',
+  aen:'We have eight branches in total — seven in Saudi Arabia (Riyadh, Jeddah, Dammam, Qassim and Madinah) plus Dubai in the UAE — serving all Saudi regions, with reference projects delivered as far as Bahrain. See the <a href="#branches">Branches page</a> for locations and directions.',
+  aar:'لدينا ثمانية فروع في المجمل — سبعة في المملكة (الرياض وجدة والدمام والقصيم والمدينة المنورة) إضافة إلى دبي في الإمارات — نخدم جميع مناطق المملكة، مع مشاريع مرجعية منفذة وصولاً إلى البحرين. راجع <a href="#branches">صفحة الفروع</a> للمواقع والاتجاهات.'},
+ {en:'Where is your nearest branch?',ar:'أين أقرب فرع إليّ؟',
+  aen:'Riyadh — Al Sinaiyah (head office, showroom and warehouse) and Riyadh — Al Shifa; Jeddah — Asfan and Jeddah — Palestine Street; Dammam — Al Khodaryah; Qassim — Buraydah; Madinah; and Dubai. Every branch card on the <a href="#branches">Branches page</a> has Location, Directions, Call and WhatsApp buttons.',
+  aar:'الرياض — الصناعية (المكتب الرئيسي والمعرض والمستودع) والرياض — الشفا؛ وجدة — عسفان وجدة — شارع فلسطين؛ والدمام — الخضرية؛ والقصيم — بريدة؛ والمدينة المنورة؛ ودبي. ولكل بطاقة فرع في <a href="#branches">صفحة الفروع</a> أزرار الموقع والاتجاهات والاتصال وواتساب.'},
+ {en:'What products and brands do you supply?',ar:'ما المنتجات والعلامات التي تورّدونها؟',
+  aen:'Six product families: rolling shutters, motors and automation, automatic doors, aluminium and glass accessories, shading and outdoor living, and sealants and spare parts. Behind them are 10 international partners — Guibao, Alulux, Somfy, A-OK, Expalum, FR Accessories / Ragni, Cherubini, Gaviota, Domus and Greenawn — as exclusive agent or authorised distributor. Browse the <a href="#products">Products page</a> and <a href="#partners">Partners page</a>.',
+  aar:'ست عائلات منتجات: الشتر الرول، والمحركات والأتمتة، والأبواب الأوتوماتيكية، وإكسسوارات الألمنيوم والزجاج، والتظليل والمساحات الخارجية، ومواد العزل وقطع الغيار. وخلفها عشرة شركاء دوليين — Guibao وAlulux وSomfy وA-OK وExpalum وFR Accessories / Ragni وCherubini وGaviota وDomus وGreenawn — كوكيل حصري أو موزع معتمد. تصفح <a href="#products">صفحة المنتجات</a> و<a href="#partners">صفحة الشركاء</a>.'},
+ {en:'How do I request a quote or BOQ pricing?',ar:'كيف أطلب عرض سعر أو تسعير جدول كميات؟',
+  aen:'Use the <a href="#contact">Request a quote form</a>, email sales@shutter-gate.com, or message us on WhatsApp at +966 55 307 5340. Send the product or system, quantities, sizes and any drawings or BOQ notes, plus your project city — our sales team will respond with a quotation.',
+  aar:'استخدم <a href="#contact">نموذج طلب عرض السعر</a>، أو راسلنا على sales@shutter-gate.com، أو عبر واتساب على ‎+966 55 307 5340‎. أرسل المنتج أو النظام والكميات والمقاسات وأي مخططات أو ملاحظات جدول كميات، إضافة إلى مدينة المشروع — وسيرد عليك فريق المبيعات بعرض سعر.'},
+ {en:'Do you install and maintain your systems?',ar:'هل تركّبون أنظمتكم وتصونونها؟',
+  aen:'Yes. Installation and maintenance support is part of our scope, with project managers, site engineers and installation and maintenance teams — the same teams behind our airport, palace, hospital and hotel reference projects. See <a href="#projects">Selected projects</a>.',
+  aar:'نعم. دعم التركيب والصيانة جزء من نطاق عملنا، بمديري مشاريع ومهندسي مواقع وفرق تركيب وصيانة — وهي الفرق نفسها خلف مشاريعنا المرجعية في المطارات والقصور والمستشفيات والفنادق. راجع <a href="#projects">المشاريع المختارة</a>.'},
+ {en:'What warranty do your products carry?',ar:'ما الضمان على منتجاتكم؟',
+  aen:'Manufacturer-standard warranty and after-sales service, varying by product, backed by genuine spare parts. Somfy motors and controls, for example, are backed by a five-year warranty. Ask our team about the warranty for the specific product in your quotation.',
+  aar:'ضمان وخدمة ما بعد بيع وفق معايير المصنّع، تختلف حسب المنتج، ومدعومة بقطع غيار أصلية. فمحركات وأنظمة تحكم Somfy مثلاً مدعومة بضمان خمس سنوات. اسأل فريقنا عن ضمان المنتج المحدد في عرض سعرك.'},
+ {en:'Is stock available near my project? How does delivery work?',ar:'هل المخزون متوفر قرب مشروعي؟ وكيف يعمل التوصيل؟',
+  aen:'We stock complete systems across 8,200 m² of showrooms and warehouses in Saudi Arabia, through eight branches in total, so stock is close to your site. Availability and delivery arrangements depend on the product, quantity and project city — confirm them with your nearest branch or on WhatsApp when you request your quotation.',
+  aar:'نوفر أنظمة متكاملة عبر 8,200 م² من المعارض والمستودعات في المملكة، من خلال ثمانية فروع في المجمل، ليكون المخزون قريباً من موقعك. ويعتمد التوفر وترتيبات التوصيل على المنتج والكمية ومدينة المشروع — أكّدها مع أقرب فرع إليك أو عبر واتساب عند طلب عرض السعر.'},
+ {en:'Do you sell wholesale or retail?',ar:'هل تبيعون بالجملة أم بالتجزئة؟',
+  aen:'Both. We import, wholesale, distribute and run showrooms, supplying B2B, B2C and B2G — contractors, fabricators, developers, government entities and homeowners.',
+  aar:'كلاهما. نستورد ونبيع بالجملة ونوزع وندير معارض، ونورّد لقطاعات الأعمال والأفراد والجهات الحكومية — المقاولين والمصنّعين والمطوّرين والجهات الحكومية وأصحاب المنازل.'},
+ {en:'How do I get your prequalification for a tender or vendor registration?',ar:'كيف أحصل على ملف التأهيل لمناقصة أو تسجيل مورّدين؟',
+  aen:'Our <a href="#prequalification">Prequalification 2026</a> is ready to read on this site — all 23 pages, no download needed — and to download as a PDF for your tender file. The <a href="#downloads">Downloads page</a> also has the company profile brochure and organizational structure.',
+  aar:'<a href="#prequalification">ملف التأهيل 2026</a> جاهز للقراءة على هذا الموقع — الصفحات الـ23 كاملة، بدون تحميل — وللتحميل كملف PDF لملف مناقصتك. وتضم <a href="#downloads">صفحة التنزيلات</a> أيضاً بروشور ملف الشركة والهيكل التنظيمي.'},
+ {en:'Can I download product pictures and documents?',ar:'هل يمكنني تحميل صور المنتجات والمستندات؟',
+  aen:'Yes. Every product, accessory and gallery picture has its own Download button on its card, and company documents are collected on the <a href="#downloads">Downloads page</a>.',
+  aar:'نعم. لكل صورة منتج وإكسسوار ومعرض زر تحميل خاص بها على بطاقتها، ومستندات الشركة مجمعة في <a href="#downloads">صفحة التنزيلات</a>.'},
+ {en:'What are your working days and contact details?',ar:'ما أيام عملكم وبيانات التواصل؟',
+  aen:'Working days are Saturday to Thursday. Head office: 3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia. Phone +966 11 446 9020, WhatsApp +966 55 307 5340, email sales@shutter-gate.com. Full details are on the <a href="#contact">Contact page</a>.',
+  aar:'أيام العمل من السبت إلى الخميس. المكتب الرئيسي: 3110 الجمعية الصناعية، الرياض 12871، المملكة العربية السعودية. الهاتف ‎+966 11 446 9020‎، وواتساب ‎+966 55 307 5340‎، والبريد sales@shutter-gate.com. والتفاصيل الكاملة في <a href="#contact">صفحة تواصل معنا</a>.'},
+ {en:'How do I apply for a job at Shutter Gate?',ar:'كيف أتقدم لوظيفة في بوابة الشتر؟',
+  aen:'See the <a href="#careers">Careers page</a> for the roles we typically recruit for, then email your CV to sales@shutter-gate.com with the role and city in the subject line, or reach us on WhatsApp.',
+  aar:'راجع <a href="#careers">صفحة الوظائف</a> للأدوار التي نوظّف فيها عادة، ثم أرسل سيرتك الذاتية إلى sales@shutter-gate.com مع ذكر الدور والمدينة في عنوان الرسالة، أو تواصل معنا عبر واتساب.'}
+];
+
 var WHY=[
  {icon:'badge',en:'Exclusive agencies',ar:'وكالات حصرية',
   den:'Exclusive agent for Alulux, A-OK, Expalum, Ragni, Cherubini, Guibao and Greenawn in Saudi Arabia.',
@@ -1516,7 +1867,7 @@ var WHY=[
 ];
 
 var PARTNERS=[
- {logo:'data:image/webp;base64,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',name:'Guibao',url:'https://www.guibao.cn',status:{en:'Exclusive Agent',ar:'وكيل حصري'},country:{en:'China',ar:'الصين'},
+ {logo:'data:image/webp;base64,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',name:'Guibao',url:'https://www.gbsealant.com/',status:{en:'Exclusive Agent',ar:'وكيل حصري'},country:{en:'China',ar:'الصين'},
   den:'Silicone sealant specialist for façade and glazing applications.',dar:'متخصص في مواد السيليكون العازلة للواجهات والزجاج.'},
  {logo:'data:image/webp;base64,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',name:'Alulux',url:'https://www.alulux.de/',status:{en:'Exclusive Agent',ar:'وكيل حصري'},country:{en:'Germany',ar:'ألمانيا'},
   den:'High-end insulated aluminium shutter systems with German precision.',dar:'أنظمة شتر ألمنيوم معزولة راقية بدقة ألمانية.'},
@@ -1597,17 +1948,18 @@ function catName(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return t(C
 
 function render(){
   el('main-nav').innerHTML=NAV.map(function(n){return '<a href="#'+n.id+'" data-nav="'+n.id+'">'+t(n)+'</a>';}).join('');
-  el('mobile-menu').innerHTML=NAV.map(function(n){return '<a href="#'+n.id+'" data-nav="'+n.id+'">'+t(n)+'</a>';}).join('')
+  el('mobile-menu').innerHTML='<button type="button" class="mm-search" id="mm-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.2 16.2"/></svg>'+(LANG==='ar'?'بحث في الموقع':'Search the site')+'</button>'
+    +NAV.concat(NAV_EXTRA).map(function(n){return '<a href="#'+n.id+'" data-nav="'+n.id+'">'+t(n)+'</a>';}).join('')
     +'<a class="btn btn-outline" href="#prequalification" data-nav="prequalification">'+(LANG==='ar'?'ملف التأهيل':'Prequalification')+'</a>'
     +'<a class="btn btn-orange" href="#contact">'+(LANG==='ar'?'اطلب عرض سعر':'Request a quote')+'</a>';
-  el('foot-nav').innerHTML=NAV.map(function(n){return '<a href="#'+n.id+'" data-nav="'+n.id+'">'+t(n)+'</a>';}).join('')
+  el('foot-nav').innerHTML=NAV.concat(NAV_EXTRA).map(function(n){return '<a href="#'+n.id+'" data-nav="'+n.id+'">'+t(n)+'</a>';}).join('')
     +'<a href="#prequalification" data-nav="prequalification">'+(LANG==='ar'?'ملف التأهيل':'Prequalification')+'</a>'
     +'<a href="https://shutter4.shutter-gate.com/wp-content/uploads/2022/02/ShutterGate-Profile.pdf" target="_blank" rel="noopener">'+(LANG==='ar'?'بروشور ملف الشركة':'Company Profile brochure')+'</a>';
   el('trust').innerHTML=TRUST.map(function(s){return '<div><b>'+s.n+'</b><span>'+t(s)+'</span></div>';}).join('');
   el('about-points').innerHTML=POINTS.map(function(p){return '<div>'+ICONS.check+'<span>'+t(p)+'</span></div>';}).join('');
   el('timeline').innerHTML=TIMELINE.map(function(x){return '<div><b>'+x.y+'</b><span>'+t(x)+'</span></div>';}).join('');
-  el('scope-grid').innerHTML=SCOPE.map(function(s){
-    return '<article class="card scope-card"><div class="zoom"><img src="'+s.img+'" alt="'+t(s)+'" loading="lazy" decoding="async"></div>'
+  el('scope-grid').innerHTML=SCOPE.map(function(s,i){
+    return '<article class="card scope-card" data-sid="scope-'+i+'"><div class="zoom"><img src="'+s.img+'" alt="'+t(s)+'" loading="lazy" decoding="async"></div>'
       +'<div class="body"><h3>'+t(s)+'</h3><p>'+(LANG==='ar'?s.dar:s.den)+'</p>'
       +'<div class="card-acts">'+dlLink(s.img,s.en)+'</div></div></article>';}).join('');
   el('filters').innerHTML=CATS.map(function(c){
@@ -1617,7 +1969,7 @@ function render(){
     ? 'عرض '+items.length+' من '+CATALOGUE.length+' منتجاً في الكتالوج'
     : 'Showing '+items.length+' of '+CATALOGUE.length+' catalogue products';
   el('catalogue').innerHTML=items.map(function(p){
-    return '<article class="card cat-card"><div class="ph"><img src="'+p.img+'" alt="'+t(p)+'" loading="lazy" decoding="async"></div>'
+    return '<article class="card cat-card" data-sid="cat-'+CATALOGUE.indexOf(p)+'"><div class="ph"><img src="'+p.img+'" alt="'+t(p)+'" loading="lazy" decoding="async"></div>'
       +'<div class="body"><span class="chip" style="align-self:flex-start">'+catName(p.cat)+'</span>'
       +'<h3>'+t(p)+'</h3><p>'+(LANG==='ar'?p.dar:p.den)+'</p>'
       +'<div class="card-acts"><a class="quote-link" href="#contact" data-product="'+p.en+'">'+(LANG==='ar'?'اطلب عرض سعر ←':'Request a quote →')+'</a>'
@@ -1635,7 +1987,7 @@ function render(){
       +(b.logo?'<span class="logo"><img src="'+b.logo+'" alt="'+b.name+' logo" loading="lazy"></span>':'')
       +'<div><h3>'+label+'</h3><p>'+(LANG==='ar'?b.dar:b.den)+'</p></div>'
       +'<span class="chip count">'+galCount(b)+' '+(LANG==='ar'?'صورة':'pictures')+'</span></div>';
-    var groups=b.groups.map(function(g){
+    var groups=b.groups.map(function(g,gi){
       var gname=LANG==='ar'?g[1]:g[0], cards='';
       for(var i=0;i<g[2].length;i++){
         var img=g[2][i];
@@ -1648,14 +2000,14 @@ function render(){
           +'</div></article>';
       }
       var picLabel=g[2].length===1?(LANG==='ar'?'صورة واحدة':'1 picture'):g[2].length+' '+(LANG==='ar'?'صورة':'pictures');
-      return '<div class="gal-group"><h4>'+gname+'</h4><span>'+picLabel+'</span></div>'
+      return '<div class="gal-group" data-sid="gal-'+b.id+'-'+gi+'"><h4>'+gname+'</h4><span>'+picLabel+'</span></div>'
         +'<div class="acc-grid">'+cards+'</div>';
     }).join('');
     return '<div class="gal-brand" id="gallery-'+b.id+'">'+head+groups+'</div>';
   }).join('');
   /* gallery photos */
-  el('gallery-grid').innerHTML=PHOTOS.map(function(ph){
-    return '<article class="card photo-card" data-card><button type="button" class="ph" data-lightbox aria-label="'+t(ph)+'">'
+  el('gallery-grid').innerHTML=PHOTOS.map(function(ph,i){
+    return '<article class="card photo-card" data-card data-sid="photo-'+i+'"><button type="button" class="ph" data-lightbox aria-label="'+t(ph)+'">'
       +'<img src="'+ph.img+'" alt="'+t(ph)+'" loading="lazy" decoding="async"></button>'
       +'<div class="body"><span class="chip" style="align-self:flex-start">'+t(ph.cat)+'</span>'
       +'<h3>'+t(ph)+'</h3><p>'+(LANG==='ar'?ph.dar:ph.den)+'</p>'
@@ -1663,9 +2015,9 @@ function render(){
       +dlLink(ph.img,ph.en)+'</div>'
       +'</div></article>';}).join('');
   /* gallery videos (official Facebook player + watch link) */
-  el('video-grid').innerHTML=VIDEOS.map(function(v){
+  el('video-grid').innerHTML=VIDEOS.map(function(v,i){
     var src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(v.url)+'&show_text=false&width=360&height=480&t=0';
-    return '<article class="card video-card"><div class="video-frame">'
+    return '<article class="card video-card" data-sid="video-'+i+'"><div class="video-frame">'
       +'<iframe src="'+src+'" title="'+t(v)+'" loading="lazy" scrolling="no" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>'
       +'<div class="body"><span class="chip" style="align-self:flex-start">'+(LANG==='ar'?'فيديو':'Video')+' · '+v.dur+'</span>'
       +'<h3>'+t(v)+'</h3><p>'+(LANG==='ar'?v.dar:v.den)+'</p>'
@@ -1673,14 +2025,14 @@ function render(){
       +'</div></article>';}).join('');
   el('why-grid').innerHTML=WHY.map(function(w){
     return '<div class="why-item"><div class="ic">'+ICONS[w.icon]+'</div><h3>'+t(w)+'</h3><p>'+(LANG==='ar'?w.dar:w.den)+'</p></div>';}).join('');
-  el('partners-grid').innerHTML=PARTNERS.map(function(p){
+  el('partners-grid').innerHTML=PARTNERS.map(function(p,i){
     var inner='<div class="logo"><img src="'+p.logo+'" alt="'+p.name+' logo" loading="lazy"></div>'
       +'<h3>'+p.name+'</h3><div class="meta"><span class="chip">'+t(p.status)+'</span><span class="chip navy">'+t(p.country)+'</span></div>'
       +'<p>'+(LANG==='ar'?p.dar:p.den)+'</p>'
       +(p.url?'<span class="visit">'+(LANG==='ar'?'زيارة الموقع ↗':'Visit website ↗')+'</span>':'');
     return p.url
-      ? '<a class="card partner" href="'+p.url+'" target="_blank" rel="noopener" aria-label="'+p.name+' — '+(LANG==='ar'?'زيارة الموقع':'Visit website')+'">'+inner+'</a>'
-      : '<article class="card partner">'+inner+'</article>';}).join('');
+      ? '<a class="card partner" data-sid="partner-'+i+'" href="'+p.url+'" target="_blank" rel="noopener" aria-label="'+p.name+' — '+(LANG==='ar'?'زيارة الموقع':'Visit website')+'">'+inner+'</a>'
+      : '<article class="card partner" data-sid="partner-'+i+'">'+inner+'</article>';}).join('');
   function projectCard(p,idx){
     var ar=LANG==='ar',q=encodeURIComponent(p.q);
     var map='https://www.google.com/maps/search/?api=1&query='+q;
@@ -1692,7 +2044,7 @@ function render(){
       return '<a class="branch-act '+cls+'" href="'+href+'" target="_blank" rel="noopener"'
         +' aria-label="'+label+' — '+t(p)+'">'
         +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icon+'"></use></svg>'+label+'</a>';}
-    return '<article class="card project">'
+    return '<article class="card project" data-sid="project-'+idx+'">'
       +'<div class="project-top"><div><span class="loc">'+t(p.loc)+'</span>'
       +'<span class="sector">'+t(p.sector)+'</span></div>'
       +'<a class="project-badge" href="'+map+'" target="_blank" rel="noopener" title="'+(ar?'الموقع':'Location')+' — '+t(p)+'" aria-label="'+(ar?'الموقع':'Location')+' — '+t(p)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+p.icon+'"></use></svg></a></div>'
@@ -1705,7 +2057,7 @@ function render(){
       +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sg-share"></use></svg><span>'+(ar?'مشاركة':'Share')+'</span></button>'
       +'</div></article>';}
   el('projects-grid').innerHTML=PROJECTS.map(projectCard).join('');
-  el('branches-grid').innerHTML=BRANCHES.map(function(b){
+  el('branches-grid').innerHTML=BRANCHES.map(function(b,i){
     var ar=LANG==='ar',q=encodeURIComponent(b.q);
     var map='https://www.google.com/maps/search/?api=1&query='+q;
     var dir='https://www.google.com/maps/dir/?api=1&destination='+q;
@@ -1721,7 +2073,7 @@ function render(){
       return '<a class="branch-act '+cls+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')
         +' aria-label="'+label+' — '+t(b.city)+'">'
         +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icon+'"></use></svg>'+label+'</a>';}
-    return '<article class="card branch">'
+    return '<article class="card branch" data-sid="branch-'+i+'">'
       +'<div class="branch-top"><p class="city">'+t(b.city)+'</p>'
       +'<a class="branch-pin" href="'+map+'" target="_blank" rel="noopener" title="'+(ar?'الموقع':'Location')+' — '+t(b.city)+'" aria-label="'+(ar?'الموقع':'Location')+' — '+t(b.city)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sg-gmaps"></use></svg></a></div>'
       +'<p class="area">'+t(b.area)+'</p>'+facts
@@ -1761,6 +2113,33 @@ function render(){
   el('home-projects').innerHTML=[0,2,4].map(function(i){return projectCard(PROJECTS[i],i);}).join('');
   el('about-stats').innerHTML=TRUST.map(function(s){
     return '<div class="card stat-card"><b>'+s.n+'</b><span>'+t(s)+'</span></div>';}).join('');
+
+  /* downloads: partner websites */
+  el('dl-partners').innerHTML=PARTNERS.map(function(p,i){
+    var inner='<span class="logo"><img src="'+p.logo+'" alt="'+p.name+' logo" loading="lazy"></span>'
+      +'<span><h3>'+p.name+'</h3><p>'+t(p.status)+' · '+t(p.country)+'</p></span>'
+      +(p.url?'<span class="visit">'+(LANG==='ar'?'زيارة الموقع ↗':'Visit website ↗')+'</span>':'');
+    return p.url
+      ? '<a class="card dl-partner" data-sid="dl-partner-'+i+'" href="'+p.url+'" target="_blank" rel="noopener" aria-label="'+p.name+' — '+(LANG==='ar'?'زيارة الموقع':'Visit website')+'">'+inner+'</a>'
+      : '<article class="card dl-partner" data-sid="dl-partner-'+i+'">'+inner+'</article>';}).join('');
+  /* careers roles + apply links */
+  el('careers-roles').innerHTML=ROLES.map(function(r,i){
+    return '<article class="card role-card" data-sid="role-'+i+'"><span class="chip">'+t(r.chip)+'</span>'
+      +'<h3>'+t(r)+'</h3><p>'+(LANG==='ar'?r.dar:r.den)+'</p></article>';}).join('');
+  var carAr=LANG==='ar';
+  el('careers-mail').href='mailto:sales@shutter-gate.com?subject='+encodeURIComponent(carAr?'سيرة ذاتية — بوابة الشتر':'CV — Shutter Gate')
+    +'&body='+encodeURIComponent(carAr
+      ?'مرحباً بوابة الشتر،\n\nأرغب في التقديم على دور: \nالمدينة: \nنبذة عن خبرتي: \n\nسيرتي الذاتية مرفقة.'
+      :'Hello Shutter Gate,\n\nI would like to apply for the role of: \nCity: \nAbout my experience: \n\nMy CV is attached.');
+  el('careers-wa').href='https://wa.me/966553075340?text='+encodeURIComponent(carAr
+    ?'مرحباً بوابة الشتر، أرغب في التقديم على وظيفة. سأرسل سيرتي الذاتية هنا.'
+    :'Hello Shutter Gate, I would like to apply for a job. I will send my CV here.');
+  /* faq accordion */
+  el('faq-list').innerHTML=FAQ.map(function(f,i){
+    return '<details class="card faq-item" data-sid="faq-'+i+'"><summary><span class="q">'+t(f)+'</span>'
+      +'<span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></span></summary>'
+      +'<div class="faq-a">'+(LANG==='ar'?f.aar:f.aen)+'</div></details>';}).join('');
+  updateSearchUI();
   bindDynamic();
   updateNav();
 }
@@ -1810,6 +2189,8 @@ function bindDynamic(){
       navigator.share({title:title,text:text,url:link}).catch(function(e){
         if(!e||e.name!=='AbortError')copyLink();});
     }else copyLink();};
+  var mms=el('mm-search');
+  if(mms)mms.onclick=function(){el('mobile-menu').classList.remove('open');el('burger').setAttribute('aria-expanded','false');openSearch();};
   var mm=document.querySelectorAll('#mobile-menu a');
   for(var k=0;k<mm.length;k++)mm[k].onclick=function(){el('mobile-menu').classList.remove('open');el('burger').setAttribute('aria-expanded','false');};
 }
@@ -1860,7 +2241,7 @@ el('quote-form').addEventListener('submit',function(e){
 });
 
 /* ---------- separate views under each title ---------- */
-var VIEWS=['home','about','products','gallery','partners','projects','branches','contact','prequalification'];
+var VIEWS=['home','about','products','gallery','partners','projects','branches','contact','prequalification','downloads','careers','faq'];
 var currentView='home';
 function normView(id){ if(id==='quote')return 'contact'; return VIEWS.indexOf(id)>=0?id:'home'; }
 function updateNav(){
@@ -1892,9 +2273,292 @@ document.addEventListener('click',function(e){
     try{history.pushState(null,'','#'+view);}catch(err){window.location.hash=view;}
   }
   showView(view);
+  var st=a.getAttribute('data-scroll-target');
+  if(st)setTimeout(function(){flashTarget(el(st));},60);
 });
 window.addEventListener('hashchange',function(){showView(window.location.hash.slice(1));});
 window.addEventListener('popstate',function(){showView(window.location.hash.slice(1));});
+
+
+/* ---------- site search ---------- */
+var SEARCH_GROUPS=[
+ {id:'pages',en:'Pages',ar:'الصفحات'},
+ {id:'products',en:'Products',ar:'المنتجات'},
+ {id:'accessories',en:'Accessory galleries',ar:'معارض الإكسسوارات'},
+ {id:'partners',en:'Partners',ar:'الشركاء'},
+ {id:'projects',en:'Projects',ar:'المشاريع'},
+ {id:'branches',en:'Branches',ar:'الفروع'},
+ {id:'gallery',en:'Gallery',ar:'المعرض'},
+ {id:'downloads',en:'Downloads',ar:'التنزيلات'},
+ {id:'careers',en:'Careers',ar:'الوظائف'},
+ {id:'faq',en:'FAQ',ar:'الأسئلة الشائعة'}
+];
+var SEARCH_ICONS={
+ home:'<path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/>',
+ box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',
+ image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/>',
+ users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.8-3.2 3-4.8 6-4.8s5.2 1.6 6 4.8M16.5 5.6a3.5 3.5 0 0 1 0 5.8M18.6 15.5c1.6.7 2.6 2.2 3 4.5"/>',
+ building:'<path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h8A1.5 1.5 0 0 1 16 5.5V21M16 10h2.5A1.5 1.5 0 0 1 20 11.5V21M3 21h18M8.5 8h4M8.5 12h4M8.5 16h4"/>',
+ pin:'<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ download:'<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',
+ briefcase:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M3 13h18"/>',
+ help:'<circle cx="12" cy="12" r="9.2"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>'
+};
+function searchIcon(name){
+  return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(SEARCH_ICONS[name]||SEARCH_ICONS.box)+'</svg>';
+}
+function normTxt(x){
+  return (x||'').toString().toLowerCase()
+    .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
+}
+function escHtml(x){return (x||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+var SEARCH_INDEX=null;
+function buildSearchIndex(){
+  if(SEARCH_INDEX)return SEARCH_INDEX;
+  var idx=[];
+  function add(group,en,ar,den,dar,o){
+    o=o||{};
+    var e={group:group,title:{en:en,ar:ar},sub:{en:den||'',ar:dar||''},
+      img:o.img||'',fit:o.fit||'',icon:o.icon||'box',view:o.view||'home',sid:o.sid||'',kw:o.kw||''};
+    e.hay=normTxt(en+' '+ar+' '+(den||'')+' '+(dar||'')+' '+e.kw);
+    e.titleHay=normTxt(en+' '+ar);
+    idx.push(e);return e;
+  }
+  /* pages */
+  add('pages','Home','الرئيسية','Shutter Gate Trading Company — eight branches since 2012','شركة بوابة الشتر للتجارة — ثمانية فروع منذ 2012',{icon:'home',view:'home',kw:'shutter gate بوابة الشتر الرئيسية'});
+  add('pages','About us','من نحن','Our story since 2012 and organizational structure','قصتنا منذ 2012 والهيكل التنظيمي',{icon:'info',view:'about',kw:'about company history org chart structure عن الشركة تاريخ هيكل تنظيمي'});
+  add('pages','Products','المنتجات','Complete systems, catalogue and accessory galleries','أنظمة متكاملة وكتالوج ومعارض إكسسوارات',{icon:'box',view:'products',kw:'catalogue products systems كتالوج منتجات أنظمة'});
+  add('pages','Gallery','المعرض','37 photos and videos from branches, showrooms and exhibitions','37 صورة وفيديوهات من الفروع والمعارض والفعاليات',{icon:'image',view:'gallery',kw:'photos videos pictures صور فيديو معرض'});
+  add('pages','Partners','الشركاء','10 international partners — exclusive agencies and authorised distributorships','10 شركاء دوليين — وكالات حصرية وتوزيع معتمد',{icon:'users',view:'partners',kw:'brands agencies partners علامات وكالات شركاء'});
+  add('pages','Projects','المشاريع','Airports, palaces, hospitals and hotels','مطارات وقصور ومستشفيات وفنادق',{icon:'building',view:'projects',kw:'reference projects clients مشاريع مرجعية عملاء'});
+  add('pages','Branches','الفروع','Eight branches — seven in Saudi Arabia + Dubai, with location and directions','ثمانية فروع — سبعة في المملكة + دبي، مع الموقع والاتجاهات',{icon:'pin',view:'branches',kw:'branch location directions map showroom warehouse فرع موقع اتجاهات خريطة معرض مستودع'});
+  add('pages','Contact & request a quote','تواصل معنا وطلب عرض سعر','Quote and BOQ pricing, phone, WhatsApp and email','عروض الأسعار وتسعير جداول الكميات والهاتف وواتساب والبريد',{icon:'mail',view:'contact',kw:'quote boq price pricing contact whatsapp email عرض سعر جدول كميات تواصل واتساب بريد'});
+  add('pages','Prequalification 2026','ملف التأهيل 2026','Read all 23 pages or download the PDF for tenders and vendor registration','اقرأ الصفحات الـ23 أو حمّل ملف PDF للمناقصات وتسجيل المورّدين',{icon:'file',view:'prequalification',kw:'prequalification tender vendor registration pdf تأهيل مناقصة تسجيل موردين'});
+  add('pages','Downloads','التنزيلات','Prequalification, company profile, org chart and product pictures','ملف التأهيل وملف الشركة والهيكل التنظيمي وصور المنتجات',{icon:'download',view:'downloads',kw:'download pdf files brochure org chart تحميل تنزيل ملفات بروشور هيكل تنظيمي'});
+  add('pages','Careers','الوظائف','Typical roles across eight branches — apply with your CV','الأدوار المعتادة عبر ثمانية فروع — قدّم بسيرتك الذاتية',{icon:'briefcase',view:'careers',kw:'jobs careers cv apply vacancy وظائف توظيف سيرة ذاتية تقديم'});
+  add('pages','FAQ','الأسئلة الشائعة','Branches, products, quotations, installation, warranty and documents','الفروع والمنتجات وعروض الأسعار والتركيب والضمان والمستندات',{icon:'help',view:'faq',kw:'faq questions answers warranty delivery أسئلة إجابات ضمان توصيل'});
+  /* product families + catalogue */
+  SCOPE.forEach(function(sc,i){
+    add('products',sc.en,sc.ar,sc.den,sc.dar,{img:sc.img,view:'products',sid:'scope-'+i});
+  });
+  CATALOGUE.forEach(function(pr,i){
+    add('products',pr.en,pr.ar,pr.den,pr.dar,{img:pr.img,view:'products',sid:'cat-'+i,
+      kw:CATS.filter(function(c){return c.id===pr.cat;}).map(function(c){return c.en+' '+c.ar;}).join(' ')});
+  });
+  /* accessory galleries by brand + group */
+  GALLERIES.forEach(function(b){
+    var blabel=b.name, blabelAr=b.arName||b.name;
+    b.groups.forEach(function(g,gi){
+      add('accessories',blabel+' — '+g[0],blabelAr+' — '+g[1],
+        g[2].length+(g[2].length===1?' picture':' pictures')+' · '+b.den,
+        g[2].length+' صورة · '+b.dar,
+        {img:g[2][0],fit:'contain',view:'products',sid:'gal-'+b.id+'-'+gi,kw:b.name+' accessories إكسسوارات'});
+    });
+  });
+  /* partners */
+  PARTNERS.forEach(function(pt,i){
+    add('partners',pt.name,pt.name,pt.den,pt.dar,{img:pt.logo,fit:'contain',view:'partners',sid:'partner-'+i,
+      kw:pt.status.en+' '+pt.status.ar+' '+pt.country.en+' '+pt.country.ar+' '+(pt.url||'')});
+  });
+  /* projects */
+  PROJECTS.forEach(function(pj,i){
+    add('projects',pj.en,pj.ar,pj.loc.en+' · '+pj.sector.en+' — '+pj.den,pj.loc.ar+' · '+pj.sector.ar+' — '+pj.dar,
+      {icon:'building',view:'projects',sid:'project-'+i,kw:pj.q});
+  });
+  /* branches */
+  BRANCHES.forEach(function(br,i){
+    var factsEn=br.size?(' · ≈'+br.size+' m² · since '+br.since):' · '+(br.tag?br.tag.en:'');
+    var factsAr=br.size?(' · ≈'+br.size+' م² · منذ '+br.since):' · '+(br.tag?br.tag.ar:'');
+    add('branches',br.city.en,br.city.ar,br.area.en+factsEn,br.area.ar+factsAr,
+      {icon:'pin',view:'branches',sid:'branch-'+i,kw:br.q+' branch location directions فرع موقع اتجاهات'});
+  });
+  /* gallery photos + videos */
+  PHOTOS.forEach(function(ph,i){
+    add('gallery',ph.en,ph.ar,ph.cat.en+' — '+ph.den,ph.cat.ar+' — '+ph.dar,{img:ph.img,view:'gallery',sid:'photo-'+i});
+  });
+  VIDEOS.forEach(function(v,i){
+    add('gallery',v.en,v.ar,(v.dur?'Video · '+v.dur+' — ':'Video — ')+v.den,'فيديو — '+v.dar,
+      {icon:'video',view:'gallery',sid:'video-'+i,kw:'video facebook فيديو فيسبوك'});
+  });
+  /* downloads */
+  add('downloads','Prequalification 2026 — PDF','ملف التأهيل 2026 — PDF','23 pages · 620 KB · view or download','23 صفحة · 620 كيلوبايت · عرض أو تحميل',{icon:'file',view:'downloads',sid:'dl-prequal',kw:'download pdf tender تحميل مناقصة'});
+  add('downloads','Company Profile brochure','بروشور ملف الشركة','2022 edition · 21 pages · 6.5 MB · PDF','إصدار 2022 · 21 صفحة · 6.5 ميغابايت · PDF',{icon:'file',view:'downloads',sid:'dl-profile',kw:'download brochure profile pdf تحميل بروشور ملف الشركة'});
+  add('downloads','Organizational structure chart','مخطط الهيكل التنظيمي','View on About or download the chart picture','اعرضه في صفحة من نحن أو حمّل صورة المخطط',{icon:'users',view:'downloads',sid:'dl-org',kw:'org chart structure download هيكل تنظيمي تحميل'});
+  add('downloads','Product & gallery pictures','صور المنتجات والمعرض','Download any picture from its card','حمّل أي صورة من بطاقتها',{icon:'image',view:'downloads',sid:'dl-pictures',kw:'download pictures images jpg تحميل صور'});
+  PARTNERS.forEach(function(pt,i){
+    add('downloads',pt.name+' — official website',pt.name+' — الموقع الرسمي',pt.status.en+' · '+pt.country.en,pt.status.ar+' · '+pt.country.ar,
+      {img:pt.logo,fit:'contain',view:'downloads',sid:'dl-partner-'+i,kw:'partner website '+(pt.url||'')+' موقع شريك'});
+  });
+  /* careers */
+  ROLES.forEach(function(r,i){
+    add('careers',r.en,r.ar,r.den,r.dar,{icon:'briefcase',view:'careers',sid:'role-'+i,kw:'job role careers وظيفة دور'});
+  });
+  add('careers','Apply with your CV','قدّم بسيرتك الذاتية','Email sales@shutter-gate.com or WhatsApp','راسل sales@shutter-gate.com أو عبر واتساب',{icon:'mail',view:'careers',sid:'careers-apply',kw:'apply cv email whatsapp تقديم سيرة ذاتية'});
+  /* faq */
+  FAQ.forEach(function(f,i){
+    add('faq',f.en,f.ar,f.aen.replace(/<[^>]+>/g,''),f.aar.replace(/<[^>]+>/g,''),
+      {icon:'help',view:'faq',sid:'faq-'+i,kw:'faq question سؤال'});
+  });
+  SEARCH_INDEX=idx;
+  return idx;
+}
+var searchResults=[],searchActive=0,searchLastFocus=null;
+function updateSearchUI(){
+  var ar=LANG==='ar';
+  var inp=el('search-input');
+  if(inp){inp.placeholder=ar?'ابحث عن منتجات أو فروع أو مشاريع…':'Search products, branches, projects…';
+    inp.setAttribute('aria-label',ar?'بحث في الموقع':'Search the site');}
+  el('search-title').textContent=ar?'بحث':'Search';
+  el('search-close').setAttribute('aria-label',ar?'إغلاق البحث':'Close search');
+  var open=el('search-open');
+  open.setAttribute('aria-label',ar?'بحث':'Search');
+  open.title=ar?'بحث (Ctrl+K)':'Search (Ctrl+K)';
+  if(el('search-overlay').classList.contains('open'))renderSearchResults();
+}
+function openSearch(){
+  searchLastFocus=document.activeElement;
+  el('search-overlay').classList.add('open');
+  document.documentElement.style.overflow='hidden';
+  updateSearchUI();
+  renderSearchResults();
+  setTimeout(function(){el('search-input').focus();el('search-input').select();},40);
+}
+function closeSearch(){
+  el('search-overlay').classList.remove('open');
+  document.documentElement.style.overflow='';
+  if(searchLastFocus&&searchLastFocus.focus)searchLastFocus.focus();
+}
+function flashTarget(node){
+  if(!node)return;
+  var tall=node.getBoundingClientRect().height>window.innerHeight*0.8;
+  node.scrollIntoView({behavior:'smooth',block:tall?'start':'center'});
+  node.classList.remove('search-flash');
+  void node.offsetWidth;
+  node.classList.add('search-flash');
+  setTimeout(function(){node.classList.remove('search-flash');},2600);
+}
+function goSearchResult(e){
+  if(!e)return;
+  closeSearch();
+  if(e.view==='products'&&e.sid.indexOf('cat-')===0&&activeCat!=='all'){activeCat='all';render();}
+  if(window.location.hash!=='#'+e.view){
+    try{history.pushState(null,'','#'+e.view);}catch(err){window.location.hash=e.view;}
+  }
+  showView(e.view);
+  if(!e.sid)return;
+  setTimeout(function(){
+    var node=document.querySelector('[data-view="'+e.view+'"] [data-sid="'+e.sid+'"]');
+    if(node&&node.tagName==='DETAILS')node.open=true;
+    flashTarget(node);
+  },70);
+}
+function renderSearchResults(){
+  var ar=LANG==='ar',body=el('search-body'),q=el('search-input').value;
+  var nq=normTxt(q),tokens=nq?nq.split(' '):[];
+  if(!tokens.length){
+    var chips=ar?['Somfy','Guibao','دبي','ملف التأهيل','الوظائف','برجولة','شتر رول','التنزيلات']
+                :['Somfy','Guibao','Dubai','Prequalification','Careers','Pergola','Rolling shutter','Downloads'];
+    var pages=buildSearchIndex().filter(function(e){return e.group==='pages';});
+    searchResults=pages;searchActive=0;
+    body.innerHTML='<p class="search-hint">'+(ar
+      ?'ابحث في المنتجات والإكسسوارات والفروع والمشاريع والشركاء والمعرض والصفحات — بالإنجليزية أو العربية.'
+      :'Search products, accessories, branches, projects, partners, gallery and pages — in English or Arabic.')+'</p>'
+      +'<div class="search-chips">'+chips.map(function(c){return '<button type="button" data-chip="'+escHtml(c)+'">'+escHtml(c)+'</button>';}).join('')+'</div>'
+      +'<div class="search-group"><h3>'+(ar?'تصفح الصفحات':'Browse pages')+'</h3></div>'
+      +pages.map(function(e,i){return searchResultHtml(e,i);}).join('');
+    bindSearchResults();
+    return;
+  }
+  var scored=[];
+  buildSearchIndex().forEach(function(e){
+    var ok=true;
+    for(var i=0;i<tokens.length;i++)if(e.hay.indexOf(tokens[i])<0){ok=false;break;}
+    if(!ok)return;
+    var score=0;
+    if(e.titleHay.indexOf(nq)>=0)score+=60;
+    tokens.forEach(function(tk){
+      if(e.titleHay.indexOf(tk)===0)score+=25;
+      else if(e.titleHay.indexOf(' '+tk)>=0)score+=15;
+      else if(e.titleHay.indexOf(tk)>=0)score+=8;
+    });
+    scored.push({e:e,score:score});
+  });
+  if(!scored.length){
+    searchResults=[];
+    body.innerHTML='<div class="search-empty"><b>'+(ar?'لا نتائج عن «'+escHtml(q)+'»':'No results for “'+escHtml(q)+'”')+'</b>'
+      +(ar?'جرّب كلمة أخرى — مثل اسم منتج أو علامة أو مدينة — أو تواصل معنا عبر واتساب وسنساعدك.'
+          :'Try another word — a product, brand or city name — or message us on WhatsApp and we will help.')+'</div>';
+    return;
+  }
+  var html='',flat=[];
+  SEARCH_GROUPS.forEach(function(g){
+    var inGroup=scored.filter(function(x){return x.e.group===g.id;})
+      .sort(function(a,b){return b.score-a.score;});
+    if(!inGroup.length)return;
+    var shown=inGroup.slice(0,6);
+    html+='<div class="search-group"><h3>'+t(g)+'</h3><span>'
+      +(inGroup.length>shown.length?(ar?shown.length+' من '+inGroup.length:shown.length+' of '+inGroup.length):inGroup.length)
+      +'</span></div>';
+    shown.forEach(function(x){html+=searchResultHtml(x.e,flat.length);flat.push(x.e);});
+  });
+  searchResults=flat;searchActive=0;
+  body.innerHTML=html;
+  bindSearchResults();
+}
+function searchResultHtml(e,i){
+  var thumb=e.img
+    ?'<span class="thumb'+(e.fit==='contain'?' contain':'')+'"><img src="'+e.img+'" alt="" loading="lazy"></span>'
+    :'<span class="thumb">'+searchIcon(e.icon)+'</span>';
+  return '<button type="button" class="search-result'+(i===searchActive?' active':'')+'" data-result="'+i+'">'
+    +thumb+'<span class="txt"><b>'+escHtml(t(e.title))+'</b><small>'+escHtml(t(e.sub))+'</small></span>'
+    +'<span class="go" aria-hidden="true">→</span></button>';
+}
+function bindSearchResults(){
+  var btns=el('search-body').querySelectorAll('[data-result]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].onclick=function(){goSearchResult(searchResults[+this.getAttribute('data-result')]);};
+    btns[i].onmouseenter=function(){setSearchActive(+this.getAttribute('data-result'));};
+  }
+  var chips=el('search-body').querySelectorAll('[data-chip]');
+  for(var j=0;j<chips.length;j++)chips[j].onclick=function(){
+    el('search-input').value=this.getAttribute('data-chip');
+    renderSearchResults();el('search-input').focus();
+  };
+}
+function setSearchActive(i){
+  if(!searchResults.length)return;
+  searchActive=(i+searchResults.length)%searchResults.length;
+  var btns=el('search-body').querySelectorAll('[data-result]');
+  for(var j=0;j<btns.length;j++)btns[j].classList.toggle('active',+btns[j].getAttribute('data-result')===searchActive);
+  var cur=el('search-body').querySelector('[data-result="'+searchActive+'"]');
+  if(cur)cur.scrollIntoView({block:'nearest'});
+}
+el('search-open').onclick=openSearch;
+el('search-close').onclick=closeSearch;
+el('search-backdrop').onclick=closeSearch;
+el('search-input').addEventListener('input',renderSearchResults);
+el('search-input').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();goSearchResult(searchResults[searchActive]);}
+  else if(e.key==='ArrowDown'){e.preventDefault();setSearchActive(searchActive+1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();setSearchActive(searchActive-1);}
+});
+document.addEventListener('keydown',function(e){
+  var open=el('search-overlay').classList.contains('open');
+  if(e.key==='Escape'&&open){closeSearch();return;}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open?closeSearch():openSearch();return;}
+  if(e.key==='/'&&!open){
+    var tag=(document.activeElement&&document.activeElement.tagName)||'';
+    if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'){e.preventDefault();openSearch();}
+  }
+});
 
 render();
 showView(window.location.hash.slice(1));
