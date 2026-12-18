@@ -47,8 +47,9 @@ section{padding:72px 0 10px}
 .lang-toggle{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;flex:none}
 .lang-toggle button{border:0;background:transparent;color:#cfe0f4;font-weight:800;font-size:13px;padding:2px 14px;border-radius:999px;min-height:28px;line-height:1.4}
 .lang-toggle button.on{background:var(--orange);color:#fff}
-.topbar-fb{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;transition:background .25s ease,transform .25s ease}
-.topbar-fb:hover{background:var(--orange);transform:translateY(-1px)}
+.topbar-fb{flex:none;width:32px;height:32px;border-radius:50%;background:#1877f2;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 3px 10px rgba(24,119,242,.55);transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.topbar-fb:hover{background:#166fe5;transform:translateY(-2px);box-shadow:0 0 0 1.5px rgba(255,255,255,.65),0 6px 14px rgba(24,119,242,.65)}
+.topbar-fb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .foot-fb{display:flex;align-items:center;gap:9px}
 .foot-fb svg{flex:none}
 .foot-wa svg{color:#25d366}
@@ -436,7 +437,7 @@ a.partner{cursor:pointer}
   <div class="topbar"><div class="wrap">
     <div class="cities"><b data-en="Shutter Gate Trading Company" data-ar="شركة بوابة الشتر للتجارة">Shutter Gate Trading Company</b>
       <span data-en=" · Riyadh · Jeddah · Dammam · Madinah · Qassim" data-ar=" · الرياض · جدة · الدمام · المدينة المنورة · القصيم"> · Riyadh · Jeddah · Dammam · Madinah · Qassim</span></div>
-    <a class="topbar-fb" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك" title="Facebook / فيسبوك"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+    <a class="topbar-fb" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك" title="Facebook / فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="lang-en" class="on">EN</button>
       <button type="button" id="lang-ar">عربي</button>
@@ -884,7 +885,7 @@ a.partner{cursor:pointer}
       <a href="tel:+966114469020" dir="ltr" style="text-align:start">+966 11 446 9020</a>
       <a href="mailto:sales@shutter-gate.com">sales@shutter-gate.com</a>
       <span class="foot-text">shutter-gate.com</span>
-      <a class="foot-fb" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg><span data-en="Facebook" data-ar="فيسبوك">Facebook</span></a>
+      <a class="foot-fb" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg><span data-en="Facebook" data-ar="فيسبوك">Facebook</span></a>
       <a class="foot-fb foot-wa js-wa" href="https://wa.me/966553075340?text=Hello%20Shutter%20Gate%2C%20I%20would%20like%20to%20ask%20about%20your%20products%20/%20request%20a%20quote." target="_blank" rel="noopener" aria-label="Shutter Gate on WhatsApp — بوابة الشتر على واتساب"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><g transform="translate(6.1 6.1) scale(.49)"><path fill="none" stroke="#0a1f3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></g></svg><span data-en="WhatsApp · +966 55 307 5340" data-ar="واتساب · ‎+966 55 307 5340‎">WhatsApp · +966 55 307 5340</span></a>
     </div>
   </div>
@@ -1241,7 +1242,7 @@ var ICONS={
  clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb27d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
  globe:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb27d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>',
  whatsapp:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><g transform="translate(6.1 6.1) scale(.49)"><path fill="none" stroke="#0a1f3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></g></svg>',
- facebook:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#ffb27d" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>'
+ facebook:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>'
 };
 
 var activeCat='all';
