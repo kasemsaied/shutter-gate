@@ -183,6 +183,52 @@ nav.main a.active{color:var(--orange-d);box-shadow:inset 0 -3px 0 var(--orange)}
 .tl div::before{content:"";position:absolute;inset-inline-start:-34.5px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--orange)}
 .tl b{color:var(--orange-d);font-size:17px;font-weight:900;margin-inline-end:8px}
 .tl span{font-weight:700;color:var(--ink);font-size:15.5px}
+/* organizational structure */
+.org-chart{padding:38px 34px 34px}
+.org-top{display:flex;flex-direction:column;align-items:center;text-align:center}
+.org-ceo{background:linear-gradient(150deg,var(--navy2),var(--navy) 60%,#07162c);color:#fff;border-radius:16px;padding:20px 34px;box-shadow:0 18px 38px rgba(10,31,60,.30);max-width:520px;width:100%}
+.org-ceo b{display:block;font-size:clamp(19px,2.4vw,24px);font-weight:900;line-height:1.35}
+.org-ceo span{display:block;color:#ffb27d;font-weight:800;font-size:14px;margin-top:3px}
+.org-link{width:3px;height:26px;background:linear-gradient(180deg,var(--orange),#ffc39b);border-radius:2px;flex:none}
+.org-exec{background:#fff1e7;border:1.5px solid rgba(242,106,27,.45);border-radius:14px;padding:13px 26px;max-width:520px;width:100%}
+.org-exec b{display:block;color:var(--navy);font-size:17px;font-weight:900;line-height:1.4}
+.org-exec span{display:block;color:var(--orange-d);font-weight:800;font-size:13.5px;margin-top:2px}
+.org-bus{position:relative;height:34px;margin:0 calc(12.5% - 10px)}
+.org-bus::before{content:"";position:absolute;top:0;left:50%;width:3px;height:17px;background:#ffc39b;border-radius:2px;transform:translateX(-50%)}
+.org-bus::after{content:"";position:absolute;top:17px;left:0;right:0;height:3px;background:linear-gradient(90deg,#ffc39b,var(--orange),#ffc39b);border-radius:2px}
+.org-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.org-pillar{position:relative;border:1px solid rgba(215,225,238,.9);border-radius:16px;background:#fbfdff;box-shadow:var(--shadow);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.org-pillar::before{content:"";position:absolute;top:-17px;left:50%;width:3px;height:17px;background:#ffc39b;transform:translateX(-50%)}
+@media(hover:hover){.org-pillar:hover{transform:translateY(-8px);box-shadow:var(--shadow-h);border-color:rgba(242,106,27,.55)}}
+.org-pillar>h3{margin:0;padding:16px 18px;border-radius:15px 15px 0 0;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;font-size:17.5px;font-weight:900;line-height:1.45;text-align:center;min-height:82px;display:flex;align-items:center;justify-content:center}
+.org-pillar.ops>h3{background:linear-gradient(140deg,#ff7d2e,var(--orange) 55%,var(--orange-d))}
+.org-list{list-style:none;margin:0;padding:16px 16px 18px;display:flex;flex-direction:column}
+.org-list li{position:relative;background:#f2f6fb;border:1px solid #e2ebf5;border-radius:12px;padding:11px 14px;text-align:center;font-weight:800;color:var(--navy);font-size:14.5px;line-height:1.55}
+.org-list li+li{margin-top:18px}
+.org-list li+li::before{content:"";position:absolute;top:-19px;left:50%;width:3px;height:18px;background:linear-gradient(180deg,#ffc39b,var(--orange));border-radius:2px;transform:translateX(-50%)}
+.org-list li small{display:block;color:var(--muted);font-weight:800;font-size:12.5px;margin-top:3px;line-height:1.6}
+.org-cities{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:9px}
+.org-cities span{background:#fff;border:1.5px solid rgba(242,106,27,.5);color:var(--orange-d);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;line-height:1.7}
+.org-notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
+.org-note{padding:20px 18px}
+.org-note b{display:block;color:var(--navy);font-size:16px;font-weight:900;line-height:1.45;margin-bottom:6px}
+.org-note b::before{content:"";display:block;width:34px;height:4px;border-radius:2px;background:var(--orange);margin-bottom:12px}
+.org-note p{margin:0;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.75}
+@media(max-width:1080px){
+  .org-pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px}
+  .org-bus{display:none}
+  .org-pillar::before{display:none}
+  .org-top{margin-bottom:34px}
+  .org-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .org-note:last-child{grid-column:span 2}
+}
+@media(max-width:760px){
+  .org-chart{padding:28px 18px 24px}
+  .org-pillars{grid-template-columns:1fr}
+  .org-pillar>h3{min-height:0}
+  .org-notes{grid-template-columns:1fr}
+  .org-note:last-child{grid-column:auto}
+}
 /* scope + catalogue */
 .scope-card{overflow:hidden;display:flex;flex-direction:column}
 .scope-card .zoom{height:190px}
@@ -460,7 +506,7 @@ a.partner{cursor:pointer}
   .view.active{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
-  .card:hover,.why-item:hover,.wa-float:hover{transform:none}
+  .card:hover,.why-item:hover,.wa-float:hover,.org-pillar:hover{transform:none}
 }
 </style>
 </head>
@@ -610,6 +656,107 @@ a.partner{cursor:pointer}
   </div>
 </div></section>
 
+
+<!-- ORGANIZATIONAL STRUCTURE -->
+<section id="org-structure"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker" data-en="Organizational structure" data-ar="الهيكل التنظيمي">Organizational structure</span>
+    <h2 data-en="One executive leadership, four integrated sectors" data-ar="قيادة تنفيذية واحدة، وأربعة قطاعات متكاملة">One executive leadership, four integrated sectors</h2>
+    <p data-en="Shutter Gate is led by the Managing Director / CEO, with the Executive Office coordinating strategy, reporting and follow-through. Three delivery pillars — Operations, Technical &amp; Engineering and Commercial — are backed by central Corporate Support, giving regional control, technical accuracy and consistent service across every branch."
+       data-ar="تقود بوابة الشتر إدارة تنفيذية برئاسة المدير العام / الرئيس التنفيذي، وينسّق المكتب التنفيذي الاستراتيجية والتقارير والمتابعة. وتعمل ثلاثة قطاعات رئيسية — العمليات، والقطاع الفني والهندسي، والقطاع التجاري — بدعم من الخدمات المساندة المركزية، بما يحقق التحكم الإقليمي والدقة الفنية واتساق الخدمة في جميع الفروع.">Shutter Gate is led by the Managing Director / CEO, with the Executive Office coordinating strategy, reporting and follow-through. Three delivery pillars — Operations, Technical &amp; Engineering and Commercial — are backed by central Corporate Support, giving regional control, technical accuracy and consistent service across every branch.</p>
+  </div>
+  <div class="card org-chart">
+    <div class="org-top">
+      <div class="org-ceo">
+        <b data-en="Managing Director / CEO" data-ar="المدير العام / الرئيس التنفيذي">Managing Director / CEO</b>
+        <span data-en="Shutter Gate Trading Company" data-ar="شركة بوابة الشتر للتجارة">Shutter Gate Trading Company</span>
+      </div>
+      <div class="org-link" aria-hidden="true"></div>
+      <div class="org-exec">
+        <b data-en="Executive Office &amp; Business Operations" data-ar="المكتب التنفيذي وعمليات الأعمال">Executive Office &amp; Business Operations</b>
+        <span data-en="Governance · Strategy · Reporting" data-ar="الحوكمة · الاستراتيجية · التقارير">Governance · Strategy · Reporting</span>
+      </div>
+    </div>
+    <div class="org-bus" aria-hidden="true"></div>
+    <div class="org-pillars">
+      <article class="org-pillar ops">
+        <h3 data-en="Operations Director" data-ar="مدير العمليات">Operations Director</h3>
+        <ol class="org-list">
+          <li><span data-en="Regional Operations Manager" data-ar="مدير العمليات الإقليمية">Regional Operations Manager</span></li>
+          <li><span data-en="District Managers" data-ar="مديرو المناطق">District Managers</span></li>
+          <li><span data-en="Branch Managers" data-ar="مديرو الفروع">Branch Managers</span>
+            <span class="org-cities">
+              <span data-en="Riyadh" data-ar="الرياض">Riyadh</span>
+              <span data-en="Jeddah" data-ar="جدة">Jeddah</span>
+              <span data-en="Dammam" data-ar="الدمام">Dammam</span>
+              <span data-en="Qassim" data-ar="القصيم">Qassim</span>
+              <span data-en="Madinah" data-ar="المدينة المنورة">Madinah</span>
+              <span data-en="Dubai" data-ar="دبي">Dubai</span>
+            </span></li>
+          <li><span data-en="Project Managers / Site Engineers" data-ar="مديرو المشاريع / مهندسو المواقع">Project Managers / Site Engineers</span></li>
+          <li><span data-en="Installation &amp; Maintenance Teams" data-ar="فرق التركيب والصيانة">Installation &amp; Maintenance Teams</span></li>
+        </ol>
+      </article>
+      <article class="org-pillar">
+        <h3 data-en="Technical &amp; Engineering Director" data-ar="مدير القطاع الفني والهندسي">Technical &amp; Engineering Director</h3>
+        <ul class="org-list">
+          <li><span data-en="Design &amp; Shop Drawings" data-ar="التصميم والمخططات التنفيذية">Design &amp; Shop Drawings</span></li>
+          <li><span data-en="Technical Submittals &amp; Approvals" data-ar="التقديمات الفنية والاعتمادات">Technical Submittals &amp; Approvals</span></li>
+          <li><span data-en="Testing &amp; Commissioning" data-ar="الاختبار والتشغيل">Testing &amp; Commissioning</span></li>
+          <li><span data-en="Product Development &amp; Compliance" data-ar="تطوير المنتجات والامتثال">Product Development &amp; Compliance</span></li>
+        </ul>
+      </article>
+      <article class="org-pillar">
+        <h3 data-en="Commercial Director" data-ar="مدير القطاع التجاري">Commercial Director</h3>
+        <ul class="org-list">
+          <li><span data-en="Sales Director" data-ar="مدير المبيعات">Sales Director</span></li>
+          <li><span data-en="Regional Sales Managers" data-ar="مديرو المبيعات الإقليمية">Regional Sales Managers</span></li>
+          <li><span data-en="Key Account Management" data-ar="إدارة الحسابات الرئيسية">Key Account Management</span></li>
+          <li><span data-en="Tendering &amp; Pricing Team" data-ar="فريق المناقصات والتسعير">Tendering &amp; Pricing Team</span></li>
+          <li><span data-en="Marketing &amp; Market Intelligence" data-ar="التسويق ودراسات السوق">Marketing &amp; Market Intelligence</span></li>
+        </ul>
+      </article>
+      <article class="org-pillar">
+        <h3 data-en="Corporate Support" data-ar="الخدمات المساندة">Corporate Support</h3>
+        <ul class="org-list">
+          <li><span data-en="Finance Director" data-ar="مدير المالية">Finance Director</span>
+            <small data-en="Accounts · Treasury · Tax" data-ar="الحسابات · الخزينة · الضرائب">Accounts · Treasury · Tax</small></li>
+          <li><span data-en="Supply Chain &amp; Procurement Director" data-ar="مدير سلاسل الإمداد والمشتريات">Supply Chain &amp; Procurement Director</span></li>
+          <li><span data-en="QHSE &amp; Compliance Director" data-ar="مدير الجودة والسلامة والامتثال">QHSE &amp; Compliance Director</span></li>
+          <li><span data-en="HR &amp; Administration" data-ar="الموارد البشرية والإدارة">HR &amp; Administration</span></li>
+          <li><span data-en="IT &amp; Digital Systems" data-ar="تقنية المعلومات والأنظمة الرقمية">IT &amp; Digital Systems</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <div class="org-notes">
+    <article class="card org-note">
+      <b data-en="CEO-led governance" data-ar="حوكمة بقيادة الرئيس التنفيذي">CEO-led governance</b>
+      <p data-en="Clear executive governance, with the Executive Office coordinating strategy, reporting and follow-through."
+         data-ar="حوكمة تنفيذية واضحة، وينسّق المكتب التنفيذي الاستراتيجية والتقارير والمتابعة.">Clear executive governance, with the Executive Office coordinating strategy, reporting and follow-through.</p>
+    </article>
+    <article class="card org-note">
+      <b data-en="Three delivery pillars" data-ar="ثلاثة قطاعات رئيسية">Three delivery pillars</b>
+      <p data-en="Dedicated leadership for Operations, Technical &amp; Engineering, and Commercial activities."
+         data-ar="قيادة متخصصة للعمليات والقطاع الفني والهندسي والقطاع التجاري.">Dedicated leadership for Operations, Technical &amp; Engineering, and Commercial activities.</p>
+    </article>
+    <article class="card org-note">
+      <b data-en="Regional control" data-ar="تحكم إقليمي">Regional control</b>
+      <p data-en="Regional, district and branch management layers control multi-site operations across the branch network."
+         data-ar="تدير طبقات الإدارة الإقليمية والمناطق والفروع العمليات متعددة المواقع عبر شبكة الفروع.">Regional, district and branch management layers control multi-site operations across the branch network.</p>
+    </article>
+    <article class="card org-note">
+      <b data-en="Technical accuracy" data-ar="دقة فنية">Technical accuracy</b>
+      <p data-en="Specialised engineering, submittals, testing and compliance teams protect quality and approvals."
+         data-ar="تحمي فرق الهندسة والتقديمات والاختبار والامتثال الجودة والاعتمادات.">Specialised engineering, submittals, testing and compliance teams protect quality and approvals.</p>
+    </article>
+    <article class="card org-note">
+      <b data-en="Central support" data-ar="دعم مركزي">Central support</b>
+      <p data-en="Finance, Supply Chain, QHSE, HR &amp; Administration and IT &amp; Digital Systems support every sector."
+         data-ar="تدعم المالية وسلاسل الإمداد والجودة والسلامة والموارد البشرية وتقنية المعلومات جميع القطاعات.">Finance, Supply Chain, QHSE, HR &amp; Administration and IT &amp; Digital Systems support every sector.</p>
+    </article>
+  </div>
+</div></section>
 
 <!-- WHY -->
 <section id="why"><div class="wrap">
