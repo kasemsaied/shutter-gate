@@ -276,13 +276,34 @@ nav.main a.active{color:var(--orange-d);box-shadow:inset 0 -3px 0 var(--orange)}
 .project h3{margin:8px 0;font-size:18.5px;font-weight:900;color:var(--navy);line-height:1.45}
 .project p{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.75}
 /* branches */
-.branch{padding:26px 24px}
-.branch .city{font-size:21px;font-weight:900;color:var(--navy);margin:0 0 4px}
-.branch .area{font-weight:700;color:var(--muted);font-size:15px;margin:0 0 16px}
-.branch .size{display:flex;align-items:baseline;gap:7px}
+.branch{padding:26px 24px;display:flex;flex-direction:column}
+.branch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.branch .city{font-size:21px;font-weight:900;color:var(--navy);margin:0;line-height:1.35}
+.branch-pin{width:42px;height:42px;flex:none;border-radius:13px;background:#f2f6fb;border:1px solid var(--line);display:grid;place-items:center}
+.branch-pin svg{width:26px;height:26px;display:block}
+.branch .area{font-weight:700;color:var(--muted);font-size:15px;margin:2px 0 16px}
+.branch .size{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .branch .size b{font-size:30px;font-weight:900;color:var(--orange-d);line-height:1}
 .branch .size span{font-weight:800;color:var(--muted);font-size:13.5px}
-.branch .since{margin-top:12px}
+.branch .since,.branch .branch-tag{margin:12px 0 18px;align-self:flex-start}
+.branch-acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:18px;border-top:1px solid #e8eff8}
+.branch-act{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:9px 7px;border-radius:12px;font-weight:900;font-size:13.5px;line-height:1.25;text-align:center;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.branch-act svg{width:19px;height:19px;flex:none;display:block}
+.branch-act:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.act-map{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.act-dir{background:#e8f0fe;border:1.5px solid #c6dafc;color:#174ea6}
+[dir="rtl"] .act-dir svg{transform:scaleX(-1)}
+.act-call{background:var(--navy);border:1.5px solid var(--navy);color:#fff}
+.act-call svg{color:#ffb27d}
+.act-wa{background:#25D366;border:1.5px solid #25D366;color:#fff}
+@media(hover:hover){
+  .branch-act:hover{transform:translateY(-2px)}
+  .act-map:hover{border-color:#4285f4;box-shadow:0 10px 20px rgba(66,133,244,.22)}
+  .act-dir:hover{background:#d3e3fd;box-shadow:0 10px 20px rgba(26,115,232,.25)}
+  .act-call:hover{background:var(--navy2);box-shadow:0 10px 20px rgba(10,31,60,.30)}
+  .act-wa:hover{background:#1ebe5b;border-color:#1ebe5b;box-shadow:0 10px 20px rgba(37,211,102,.40)}
+}
+@media(max-width:400px){.branch{padding:22px 18px}.branch-act{font-size:13px;padding:9px 5px;gap:6px}}
 /* quote + contact */
 .quote-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
 .quote-card{padding:38px}
@@ -506,15 +527,21 @@ a.partner{cursor:pointer}
   .view.active{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
-  .card:hover,.why-item:hover,.wa-float:hover,.org-pillar:hover{transform:none}
+  .card:hover,.why-item:hover,.wa-float:hover,.org-pillar:hover,.branch-act:hover{transform:none}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="sg-gmaps" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 1.8a7.2 7.2 0 0 0-7.2 7.2c0 5.4 7.2 13.2 7.2 13.2s7.2-7.8 7.2-13.2A7.2 7.2 0 0 0 12 1.8z"/><path fill="#FBBC04" d="M12 9l6.4-3.6a7.2 7.2 0 0 1-.2 8.4L12 9z"/><path fill="#4285F4" d="M12 9l-7.1 1.5c.4 4 3.7 8.1 7.1 11.7V9z"/><path fill="#34A853" d="M12 9l6.2 4.8c-1.2 3.4-3.8 6.4-6.2 8.4V9z"/><circle cx="12" cy="9" r="3.15" fill="#fff"/><circle cx="12" cy="9" r="2.15" fill="#4285F4"/></symbol>
+<symbol id="sg-directions" viewBox="0 0 24 24"><path fill="#1A73E8" d="M12 1.8L22.2 12L12 22.2L1.8 12z"/><path d="M8.2 16.8v-4.6a2 2 0 0 1 2-2h4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 7.4l2.8 2.8-2.8 2.8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="sg-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+<symbol id="sg-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.54 6.052 3.203a9.825 9.825 0 0 1 3.827 6.713c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+</defs></svg>
 <header class="ribbon">
   <div class="topbar"><div class="wrap">
     <div class="cities"><b data-en="Shutter Gate Trading Company" data-ar="شركة بوابة الشتر للتجارة">Shutter Gate Trading Company</b>
-      <span data-en=" · Riyadh · Jeddah · Dammam · Madinah · Qassim" data-ar=" · الرياض · جدة · الدمام · المدينة المنورة · القصيم"> · Riyadh · Jeddah · Dammam · Madinah · Qassim</span></div>
+      <span data-en=" · Riyadh · Jeddah · Dammam · Madinah · Qassim · Dubai" data-ar=" · الرياض · جدة · الدمام · المدينة المنورة · القصيم · دبي"> · Riyadh · Jeddah · Dammam · Madinah · Qassim · Dubai</span></div>
     <div class="social-row" aria-label="Social media"><a class="soc" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك" title="Facebook / فيسبوك"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M10.125 23.852V15.542H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.309a12 12 0 0 1-3.749 0z"/></svg></a><span class="soc soc-off" role="img" aria-disabled="true" aria-label="Instagram — coming soon / قريباً" title="Instagram — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="url(#ig-top)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="TikTok — coming soon / قريباً" title="TikTok — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#000"/><g transform="translate(3.4 3.4) scale(.72)"><path fill="#25f4ee" transform="translate(-.8 .6)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/><path fill="#fe2c55" transform="translate(.8 -.6)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></g></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="LinkedIn — coming soon / قريباً" title="LinkedIn — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="3.6" fill="#0a66c2"/><circle cx="7.4" cy="7.6" r="1.65" fill="#fff"/><rect x="5.95" y="10.3" width="2.9" height="7.7" fill="#fff"/><path fill="#fff" d="M11 18v-7.7h2.75v1.05c.52-.8 1.42-1.3 2.62-1.3 2.02 0 3.23 1.32 3.23 3.72V18h-2.9v-3.85c0-1.12-.42-1.82-1.42-1.82-1 0-1.58.68-1.58 1.82V18z"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="YouTube — coming soon / قريباً" title="YouTube — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="4.6" width="21.6" height="14.8" rx="4.2" fill="#ff0000"/><path fill="#fff" d="M10 9.1v5.8l5.2-2.9z"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="X — coming soon / قريباً" title="X — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#000"/><g transform="translate(5 5) scale(.585)"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></g></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="Snapchat — coming soon / قريباً" title="Snapchat — Coming soon / قريباً"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#fffc00"/><path fill="#fff" stroke="#111" stroke-width=".85" stroke-linejoin="round" d="M12 5.1c2.45 0 4.05 1.72 4.05 4.15 0 .92.13 1.82.42 2.62l1.5 1.02c.42.29.32 1.02-.18 1.2l-1.42.5c-.3.62-.82 1.04-1.52 1.22-.5.13-.92.4-1.32.7-.44.33-1.02.33-1.46 0-.4-.3-.82-.57-1.32-.7-.7-.18-1.22-.6-1.52-1.22l-1.42-.5c-.5-.18-.6-.91-.18-1.2l1.5-1.02c.29-.8.42-1.7.42-2.62C7.95 6.82 9.55 5.1 12 5.1z"/></svg></span></div>
     <div class="lang-toggle" role="group" aria-label="Language">
       <button type="button" id="lang-en" class="on">EN</button>
@@ -546,8 +573,8 @@ a.partner{cursor:pointer}
     <div class="hero-in">
       <span class="hero-badge" data-en="Since 2012 · Serving all Saudi regions" data-ar="منذ 2012 · نخدم جميع مناطق المملكة">Since 2012 · Serving all Saudi regions</span>
       <h1 data-en-html="Shutters, aluminium &amp; automation that <em>protect and elevate</em> every building" data-ar-html="شتر وألمنيوم وأنظمة أتمتة <em>تحمي المباني وترتقي</em> بها">Shutters, aluminium &amp; automation that <em>protect and elevate</em> every building</h1>
-      <p class="lead" data-en="Shutter Gate Trading Company imports, wholesales and distributes rolling shutters, aluminium and glass accessories, motors and shading systems — through 7 branches, with exclusive international agencies and full technical support."
-         data-ar="تستورد شركة بوابة الشتر للتجارة وتوزّع بالجملة الشتر الرول، وإكسسوارات الألمنيوم والزجاج، والمحركات وأنظمة التظليل — عبر 7 فروع، بوكالات دولية حصرية ودعم فني متكامل.">Shutter Gate Trading Company imports, wholesales and distributes rolling shutters, aluminium and glass accessories, motors and shading systems — through 7 branches, with exclusive international agencies and full technical support.</p>
+      <p class="lead" data-en="Shutter Gate Trading Company imports, wholesales and distributes rolling shutters, aluminium and glass accessories, motors and shading systems — through seven branches in Saudi Arabia and a branch in Dubai, with exclusive international agencies and full technical support."
+         data-ar="تستورد شركة بوابة الشتر للتجارة وتوزّع بالجملة الشتر الرول، وإكسسوارات الألمنيوم والزجاج، والمحركات وأنظمة التظليل — عبر سبعة فروع في المملكة وفرع في دبي، بوكالات دولية حصرية ودعم فني متكامل.">Shutter Gate Trading Company imports, wholesales and distributes rolling shutters, aluminium and glass accessories, motors and shading systems — through seven branches in Saudi Arabia and a branch in Dubai, with exclusive international agencies and full technical support.</p>
       <div class="hero-ctas">
         <a class="btn btn-orange" href="#contact" data-en="Request a quote" data-ar="اطلب عرض سعر">Request a quote</a>
         <a class="btn btn-ghost" href="#products" data-en="View products" data-ar="تصفح المنتجات">View products</a>
@@ -575,8 +602,8 @@ a.partner{cursor:pointer}
 <section class="home-sec"><div class="wrap">
   <div class="why-band">
     <h2 data-en="Why Shutter Gate" data-ar="لماذا بوابة الشتر">Why Shutter Gate</h2>
-    <p data-en="Exclusive agencies, deep stock in seven branches, and engineers who support your project from specification to handover."
-       data-ar="وكالات حصرية، ومخزون كبير في سبعة فروع، ومهندسون يدعمون مشروعك من المواصفات حتى التسليم.">Exclusive agencies, deep stock in seven branches, and engineers who support your project from specification to handover.</p>
+    <p data-en="Exclusive agencies, deep stock in seven branches in Saudi Arabia plus Dubai, and engineers who support your project from specification to handover."
+       data-ar="وكالات حصرية، ومخزون كبير في سبعة فروع في المملكة إضافة إلى دبي، ومهندسون يدعمون مشروعك من المواصفات حتى التسليم.">Exclusive agencies, deep stock in seven branches in Saudi Arabia plus Dubai, and engineers who support your project from specification to handover.</p>
     <div class="why-grid" id="home-why-grid"></div>
   </div>
 </div></section>
@@ -762,8 +789,8 @@ a.partner{cursor:pointer}
 <section id="why"><div class="wrap">
   <div class="why-band">
     <h2 data-en="Why contractors and fabricators choose Shutter Gate" data-ar="لماذا يختار المقاولون والمصنّعون بوابة الشتر">Why contractors and fabricators choose Shutter Gate</h2>
-    <p data-en="Exclusive agencies, deep stock in seven branches, and engineers who support your project from specification to handover."
-       data-ar="وكالات حصرية، ومخزون كبير في سبعة فروع، ومهندسون يدعمون مشروعك من المواصفات حتى التسليم.">Exclusive agencies, deep stock in seven branches, and engineers who support your project from specification to handover.</p>
+    <p data-en="Exclusive agencies, deep stock in seven branches in Saudi Arabia plus Dubai, and engineers who support your project from specification to handover."
+       data-ar="وكالات حصرية، ومخزون كبير في سبعة فروع في المملكة إضافة إلى دبي، ومهندسون يدعمون مشروعك من المواصفات حتى التسليم.">Exclusive agencies, deep stock in seven branches in Saudi Arabia plus Dubai, and engineers who support your project from specification to handover.</p>
     <div class="why-grid" id="why-grid"></div>
   </div>
 </div></section>
@@ -886,9 +913,9 @@ a.partner{cursor:pointer}
 <section id="branches"><div class="wrap">
   <div class="sec-head">
     <span class="kicker" data-en="Branches" data-ar="الفروع">Branches</span>
-    <h2 data-en="Seven branches, 8,200 m² of showrooms and warehouses" data-ar="سبعة فروع، 8,200 م² من المعارض والمستودعات">Seven branches, 8,200 m² of showrooms and warehouses</h2>
-    <p data-en="Stock close to your site, from Riyadh and Jeddah to Dammam, Madinah and Qassim — serving all Saudi regions."
-       data-ar="مخزون قريب من موقعك، من الرياض وجدة إلى الدمام والمدينة المنورة والقصيم — لخدمة جميع مناطق المملكة.">Stock close to your site, from Riyadh and Jeddah to Dammam, Madinah and Qassim — serving all Saudi regions.</p>
+    <h2 data-en="Seven branches in Saudi Arabia + Dubai — 8,200 m² of showrooms and warehouses" data-ar="سبعة فروع في المملكة + دبي — 8,200 م² من المعارض والمستودعات">Seven branches in Saudi Arabia + Dubai — 8,200 m² of showrooms and warehouses</h2>
+    <p data-en="Stock close to your site, from Riyadh and Jeddah to Dammam, Madinah and Qassim — serving all Saudi regions, plus our Dubai branch in the UAE. Use the buttons on any branch for its location, directions, a call or WhatsApp."
+       data-ar="مخزون قريب من موقعك، من الرياض وجدة إلى الدمام والمدينة المنورة والقصيم — لخدمة جميع مناطق المملكة، إضافة إلى فرعنا في دبي بالإمارات. استخدم أزرار أي فرع لعرض موقعه أو الاتجاهات أو الاتصال أو واتساب.">Stock close to your site, from Riyadh and Jeddah to Dammam, Madinah and Qassim — serving all Saudi regions, plus our Dubai branch in the UAE. Use the buttons on any branch for its location, directions, a call or WhatsApp.</p>
   </div>
   <div class="grid g4" id="branches-grid"></div>
 
@@ -1077,7 +1104,7 @@ a.partner{cursor:pointer}
   <div class="foot-bottom">
     <span data-en="© 2026 Shutter Gate Trading Company. All rights reserved." data-ar="© 2026 شركة بوابة الشتر للتجارة. جميع الحقوق محفوظة.">© 2026 Shutter Gate Trading Company. All rights reserved.</span>
     <div class="social-row" aria-label="Social media"><a class="soc" href="https://www.facebook.com/shuttergate/" target="_blank" rel="noopener" aria-label="Shutter Gate on Facebook — بوابة الشتر على فيسبوك" title="Facebook / فيسبوك"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#FFFFFF" d="M10.125 23.852V15.542H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.309a12 12 0 0 1-3.749 0z"/></svg></a><span class="soc soc-off" role="img" aria-disabled="true" aria-label="Instagram — coming soon / قريباً" title="Instagram — Coming soon / قريباً"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-foot" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="url(#ig-foot)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.35" fill="#fff"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="TikTok — coming soon / قريباً" title="TikTok — Coming soon / قريباً"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#000"/><g transform="translate(3.4 3.4) scale(.72)"><path fill="#25f4ee" transform="translate(-.8 .6)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/><path fill="#fe2c55" transform="translate(.8 -.6)" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/><path fill="#fff" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></g></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="LinkedIn — coming soon / قريباً" title="LinkedIn — Coming soon / قريباً"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="3.6" fill="#0a66c2"/><circle cx="7.4" cy="7.6" r="1.65" fill="#fff"/><rect x="5.95" y="10.3" width="2.9" height="7.7" fill="#fff"/><path fill="#fff" d="M11 18v-7.7h2.75v1.05c.52-.8 1.42-1.3 2.62-1.3 2.02 0 3.23 1.32 3.23 3.72V18h-2.9v-3.85c0-1.12-.42-1.82-1.42-1.82-1 0-1.58.68-1.58 1.82V18z"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="YouTube — coming soon / قريباً" title="YouTube — Coming soon / قريباً"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.2" y="4.6" width="21.6" height="14.8" rx="4.2" fill="#ff0000"/><path fill="#fff" d="M10 9.1v5.8l5.2-2.9z"/></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="X — coming soon / قريباً" title="X — Coming soon / قريباً"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#000"/><g transform="translate(5 5) scale(.585)"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></g></svg></span><span class="soc soc-off" role="img" aria-disabled="true" aria-label="Snapchat — coming soon / قريباً" title="Snapchat — Coming soon / قريباً"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="#fffc00"/><path fill="#fff" stroke="#111" stroke-width=".85" stroke-linejoin="round" d="M12 5.1c2.45 0 4.05 1.72 4.05 4.15 0 .92.13 1.82.42 2.62l1.5 1.02c.42.29.32 1.02-.18 1.2l-1.42.5c-.3.62-.82 1.04-1.52 1.22-.5.13-.92.4-1.32.7-.44.33-1.02.33-1.46 0-.4-.3-.82-.57-1.32-.7-.7-.18-1.22-.6-1.52-1.22l-1.42-.5c-.5-.18-.6-.91-.18-1.2l1.5-1.02c.29-.8.42-1.7.42-2.62C7.95 6.82 9.55 5.1 12 5.1z"/></svg></span></div>
-    <span data-en="Riyadh · Jeddah · Dammam · Madinah · Qassim" data-ar="الرياض · جدة · الدمام · المدينة المنورة · القصيم">Riyadh · Jeddah · Dammam · Madinah · Qassim</span>
+    <span data-en="Riyadh · Jeddah · Dammam · Madinah · Qassim · Dubai" data-ar="الرياض · جدة · الدمام · المدينة المنورة · القصيم · دبي">Riyadh · Jeddah · Dammam · Madinah · Qassim · Dubai</span>
   </div>
 </div></footer>
 
@@ -1106,7 +1133,7 @@ var NAV=[
 ];
 
 var TRUST=[
- {n:'7',en:'Branches across the Kingdom',ar:'فروع في أنحاء المملكة'},
+ {n:'7<i>+</i>',en:'Branches in Saudi Arabia + Dubai',ar:'فروع في المملكة + دبي'},
  {n:'100<i>+</i>',en:'Employees',ar:'موظف'},
  {n:'8,200 <i>m²</i>',en:'Showrooms & warehouses',ar:'معارض ومستودعات'},
  {n:'10',en:'International partners',ar:'شركاء دوليون'}
@@ -1454,8 +1481,8 @@ var WHY=[
   den:'Exclusive agent for Alulux, A-OK, Expalum, Ragni, Cherubini, Guibao and Greenawn in Saudi Arabia.',
   dar:'وكيل حصري لعلامات Alulux وA-OK وExpalum وRagni وCherubini وGuibao وGreenawn في المملكة.'},
  {icon:'warehouse',en:'Stock & branches',ar:'مخزون وفروع',
-  den:'8,200 m² of showrooms and warehouses across 7 branches keep your project supplied without delays.',
-  dar:'8,200 م² من المعارض والمستودعات عبر 7 فروع تُبقي مشروعك مموّناً دون تأخير.'},
+  den:'8,200 m² of showrooms and warehouses across 7 branches in Saudi Arabia, plus our Dubai branch, keep your project supplied without delays.',
+  dar:'8,200 م² من المعارض والمستودعات عبر 7 فروع في المملكة، إضافة إلى فرعنا في دبي، تُبقي مشروعك مموّناً دون تأخير.'},
  {icon:'wrench',en:'Technical support',ar:'دعم فني',
   den:'Specification help, installation and maintenance support from teams who know these systems inside out.',
   dar:'مساعدة في المواصفات ودعم تركيب وصيانة من فرق تعرف هذه الأنظمة بعمق.'},
@@ -1515,13 +1542,14 @@ var PROJECTS=[
 ];
 
 var BRANCHES=[
- {city:{en:'Riyadh — Al Sinaiyah',ar:'الرياض — الصناعية'},area:{en:'Head office, showroom & warehouse',ar:'المكتب الرئيسي والمعرض والمستودع'},size:'≈3,000',since:'2012'},
- {city:{en:'Jeddah — Asfan',ar:'جدة — عسفان'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈2,000',since:'2014'},
- {city:{en:'Jeddah — Palestine Street',ar:'جدة — شارع فلسطين'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈1,000',since:'2017'},
- {city:{en:'Dammam — Al Khodaryah',ar:'الدمام — الخضرية'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈600',since:'2018'},
- {city:{en:'Qassim — Buraydah',ar:'القصيم — بريدة'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈400',since:'2019'},
- {city:{en:'Riyadh — Al Shifa',ar:'الرياض — الشفا'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈600',since:'2020'},
- {city:{en:'Madinah',ar:'المدينة المنورة'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈600',since:'2025'}
+ {city:{en:'Riyadh — Al Sinaiyah',ar:'الرياض — الصناعية'},area:{en:'Head office, showroom & warehouse',ar:'المكتب الرئيسي والمعرض والمستودع'},size:'≈3,000',since:'2012',q:'Shutter Gate Trading Company 3110 Al Jamiyyah As Sinaiyah Riyadh'},
+ {city:{en:'Jeddah — Asfan',ar:'جدة — عسفان'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈2,000',since:'2014',q:'Shutter Gate Trading Company Jeddah Asfan'},
+ {city:{en:'Jeddah — Palestine Street',ar:'جدة — شارع فلسطين'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈1,000',since:'2017',q:'Shutter Gate Trading Company Jeddah Palestine Street'},
+ {city:{en:'Dammam — Al Khodaryah',ar:'الدمام — الخضرية'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈600',since:'2018',q:'Shutter Gate Trading Company Dammam Al Khodaryah'},
+ {city:{en:'Qassim — Buraydah',ar:'القصيم — بريدة'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈400',since:'2019',q:'Shutter Gate Trading Company Buraydah Qassim'},
+ {city:{en:'Riyadh — Al Shifa',ar:'الرياض — الشفا'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈600',since:'2020',q:'Shutter Gate Trading Company Riyadh Al Shifa'},
+ {city:{en:'Madinah',ar:'المدينة المنورة'},area:{en:'Showroom & warehouse',ar:'معرض ومستودع'},size:'≈600',since:'2025',q:'Shutter Gate Trading Company Madinah'},
+ {city:{en:'Dubai — UAE',ar:'دبي — الإمارات'},area:{en:'Branch',ar:'فرع'},big:{en:'UAE',ar:'الإمارات'},bigSub:{en:'United Arab Emirates',ar:'دولة الإمارات العربية المتحدة'},tag:{en:'International branch',ar:'فرع دولي'},q:'Shutter Gate Trading Company Dubai UAE'}
 ];
 
 var ICONS={
@@ -1632,9 +1660,31 @@ function render(){
   el('projects-grid').innerHTML=PROJECTS.map(function(p){
     return '<article class="card project"><span class="loc">'+t(p.loc)+'</span><h3>'+t(p)+'</h3><p>'+(LANG==='ar'?p.dar:p.den)+'</p></article>';}).join('');
   el('branches-grid').innerHTML=BRANCHES.map(function(b){
-    return '<article class="card branch"><p class="city">'+t(b.city)+'</p><p class="area">'+t(b.area)+'</p>'
-      +'<div class="size"><b>'+b.size+'</b><span>m²</span></div>'
-      +'<span class="chip navy since">'+(LANG==='ar'?'منذ ':'Since ')+b.since+'</span></article>';}).join('');
+    var ar=LANG==='ar',q=encodeURIComponent(b.q);
+    var map='https://www.google.com/maps/search/?api=1&query='+q;
+    var dir='https://www.google.com/maps/dir/?api=1&destination='+q;
+    var wa='https://wa.me/966553075340?text='+encodeURIComponent(ar
+      ?'مرحباً بوابة الشتر، أرغب في الاستفسار عن فرع '+b.city.ar+'.'
+      :'Hello Shutter Gate, I would like to ask about your '+b.city.en+' branch.');
+    var facts=b.size
+      ?'<div class="size"><b>'+b.size+'</b><span>m²</span></div>'
+        +'<span class="chip navy since">'+(ar?'منذ ':'Since ')+b.since+'</span>'
+      :'<div class="size"><b>'+t(b.big)+'</b><span>'+t(b.bigSub)+'</span></div>'
+        +'<span class="chip branch-tag">'+t(b.tag)+'</span>';
+    function act(cls,href,label,icon,ext){
+      return '<a class="branch-act '+cls+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')
+        +' aria-label="'+label+' — '+t(b.city)+'">'
+        +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icon+'"></use></svg>'+label+'</a>';}
+    return '<article class="card branch">'
+      +'<div class="branch-top"><p class="city">'+t(b.city)+'</p>'
+      +'<span class="branch-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#sg-gmaps"></use></svg></span></div>'
+      +'<p class="area">'+t(b.area)+'</p>'+facts
+      +'<div class="branch-acts">'
+      +act('act-map',map,ar?'الموقع':'Location','sg-gmaps',true)
+      +act('act-dir',dir,ar?'الاتجاهات':'Directions','sg-directions',true)
+      +act('act-call','tel:+966114469020',ar?'اتصال':'Call','sg-phone',false)
+      +act('act-wa',wa,ar?'واتساب':'WhatsApp','sg-whatsapp',true)
+      +'</div></article>';}).join('');
   var rows=[
     {icon:'pin',label:{en:'Head office',ar:'المكتب الرئيسي'},html:'<span class="v">'+(LANG==='ar'?'3110 الجمعية الصناعية، الرياض 12871، المملكة العربية السعودية':'3110 Al Jamiyyah As Sinaiyah, Riyadh 12871, Saudi Arabia')+'</span>'},
     {icon:'phone',label:{en:'Phone',ar:'الهاتف'},html:'<a href="tel:+966114469020" dir="ltr">+966 11 446 9020</a>'},
