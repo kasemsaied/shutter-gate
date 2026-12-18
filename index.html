@@ -268,26 +268,42 @@ nav.main a.active{color:var(--orange-d);box-shadow:inset 0 -3px 0 var(--orange)}
 .partner .meta{display:flex;gap:8px;flex-wrap:wrap}
 .partner p{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.75}
 /* projects */
-.project{padding:26px 24px;position:relative;overflow:hidden}
+.project{padding:26px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .project::before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:5px;background:linear-gradient(90deg,var(--orange),#ffb27d)}
 [dir="rtl"] .project::before{background:linear-gradient(-90deg,var(--orange),#ffb27d)}
+.project-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .project .loc{font-weight:900;color:var(--orange-d);font-size:13.5px;letter-spacing:1px;text-transform:uppercase}
 [dir="rtl"] .project .loc{letter-spacing:0;font-size:14.5px}
-.project h3{margin:8px 0;font-size:18.5px;font-weight:900;color:var(--navy);line-height:1.45}
-.project p{margin:0;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.75}
+.project .sector{display:block;margin-top:3px;font-weight:800;color:var(--muted);font-size:13px;letter-spacing:.4px}
+[dir="rtl"] .project .sector{letter-spacing:0;font-size:13.5px}
+.project-badge{width:48px;height:48px;flex:none;border-radius:14px;background:linear-gradient(145deg,#eef4fc,#fdf0e6);border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.project-badge svg{width:29px;height:29px;display:block}
+.project-badge:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media(hover:hover){.project-badge:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:0 10px 20px rgba(242,106,27,.30)}}
+.project h3{margin:10px 0 8px;font-size:18.5px;font-weight:900;color:var(--navy);line-height:1.45}
+.project p{margin:0 0 18px;color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.75}
+.project .branch-acts{margin-top:auto}
+.project .branch-act{padding:9px 6px}
+button.branch-act{font:inherit;cursor:pointer;width:100%}
+.act-share{background:#fff4ec;border:1.5px solid #f6c9a8;color:var(--orange-d)}
+.act-share svg{color:var(--orange-d)}
+@media(hover:hover){.act-share:hover{background:#ffe8d8;border-color:var(--orange);box-shadow:0 10px 20px rgba(242,106,27,.28)}}
+@media(max-width:400px){.project{padding:22px 18px}}
 /* branches */
 .branch{padding:26px 24px;display:flex;flex-direction:column}
 .branch-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .branch .city{font-size:21px;font-weight:900;color:var(--navy);margin:0;line-height:1.35}
-.branch-pin{width:42px;height:42px;flex:none;border-radius:13px;background:#f2f6fb;border:1px solid var(--line);display:grid;place-items:center}
+.branch-pin{width:42px;height:42px;flex:none;border-radius:13px;background:#f2f6fb;border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
 .branch-pin svg{width:26px;height:26px;display:block}
+.branch-pin:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media(hover:hover){.branch-pin:hover{transform:translateY(-3px);background:#fff;border-color:#4285f4;box-shadow:0 10px 20px rgba(66,133,244,.30)}}
 .branch .area{font-weight:700;color:var(--muted);font-size:15px;margin:2px 0 16px}
 .branch .size{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .branch .size b{font-size:30px;font-weight:900;color:var(--orange-d);line-height:1}
 .branch .size span{font-weight:800;color:var(--muted);font-size:13.5px}
 .branch .since,.branch .branch-tag{margin:12px 0 18px;align-self:flex-start}
-.branch-acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:18px;border-top:1px solid #e8eff8}
-.branch-act{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:9px 7px;border-radius:12px;font-weight:900;font-size:13.5px;line-height:1.25;text-align:center;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.branch-acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:18px;border-top:1px solid #e8eff8;align-items:stretch}
+.branch-act{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;height:100%;padding:9px 7px;border-radius:12px;font-weight:900;font-size:13.5px;line-height:1.25;text-align:center;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
 .branch-act svg{width:19px;height:19px;flex:none;display:block}
 .branch-act:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .act-map{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
@@ -527,7 +543,7 @@ a.partner{cursor:pointer}
   .view.active{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
-  .card:hover,.why-item:hover,.wa-float:hover,.org-pillar:hover,.branch-act:hover{transform:none}
+  .card:hover,.why-item:hover,.wa-float:hover,.org-pillar:hover,.branch-act:hover,.branch-pin:hover,.project-badge:hover{transform:none}
 }
 </style>
 </head>
@@ -537,6 +553,14 @@ a.partner{cursor:pointer}
 <symbol id="sg-directions" viewBox="0 0 24 24"><path fill="#1A73E8" d="M12 1.8L22.2 12L12 22.2L1.8 12z"/><path d="M8.2 16.8v-4.6a2 2 0 0 1 2-2h4.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 7.4l2.8 2.8-2.8 2.8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="sg-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
 <symbol id="sg-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.54 6.052 3.203a9.825 9.825 0 0 1 3.827 6.713c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+<symbol id="sg-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.6 10.8l6.8-3.9M8.6 13.2l6.8 3.9"/></g><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="5.4" r="3" fill="currentColor"/><circle cx="18" cy="18.6" r="3" fill="currentColor"/></symbol>
+<symbol id="sg-plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 15.6v-2.1l-8.5-5V3.6a1.5 1.5 0 0 0-3 0v4.9l-8.5 5v2.1l8.5-2.6v5l-2.5 1.9v1.6l4-1.1 4 1.1v-1.6L13 18v-5l8.5 2.6z"/><path fill="#f26a1b" d="M10 8.5h4v2.2h-4z"/></symbol>
+<symbol id="sg-crown" viewBox="0 0 24 24"><path d="M3.5 8.5L8 12l4-6.5L16 12l4.5-3.5L19 18.5H5L3.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M5 21h14" stroke="#f26a1b" stroke-width="2.1" stroke-linecap="round"/><circle cx="3.5" cy="6.2" r="1.5" fill="#f26a1b"/><circle cx="12" cy="3.6" r="1.5" fill="#f26a1b"/><circle cx="20.5" cy="6.2" r="1.5" fill="#f26a1b"/></symbol>
+<symbol id="sg-hospital" viewBox="0 0 24 24"><path d="M5 21V5.5A1.5 1.5 0 0 1 6.5 4h11A1.5 1.5 0 0 1 19 5.5V21M3 21h18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path fill="#f26a1b" d="M10.6 7h2.8v2.8h2.8v2.8h-2.8v2.8h-2.8v-2.8H7.8V9.8h2.8z"/><path d="M10 21v-3.2h4V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="sg-hotel" viewBox="0 0 24 24"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path fill="#f26a1b" d="M12 5.2l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 9.9l-1.85 1.1.35-2.1L9 7.4l2.1-.3z"/><g fill="currentColor"><rect x="8.6" y="13" width="2" height="2" rx=".5"/><rect x="13.4" y="13" width="2" height="2" rx=".5"/><rect x="8.6" y="16.6" width="2" height="2" rx=".5"/><rect x="13.4" y="16.6" width="2" height="2" rx=".5"/></g></symbol>
+<symbol id="sg-villa" viewBox="0 0 24 24"><path d="M3.5 11L12 3.8 20.5 11M5.8 9.2V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21v-5.4a2 2 0 0 1 4 0V21" fill="#f26a1b"/><circle cx="12" cy="10.6" r="1.5" fill="#f26a1b"/></symbol>
+<symbol id="sg-company" viewBox="0 0 24 24"><path d="M4 21V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M15 10h3a2 2 0 0 1 2 2v9M2.5 21h19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#f26a1b"><rect x="7" y="7" width="2.2" height="2.2" rx=".5"/><rect x="10.6" y="7" width="2.2" height="2.2" rx=".5"/><rect x="7" y="11" width="2.2" height="2.2" rx=".5"/><rect x="10.6" y="11" width="2.2" height="2.2" rx=".5"/><rect x="16.8" y="13.6" width="1.9" height="1.9" rx=".5"/></g><path d="M8.4 21v-3h3.2v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="sg-bahrain" viewBox="0 0 24 24"><path d="M5 21.5V2.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M5 3.5h15.5v10H5z" fill="#CE1126"/><path d="M5 3.5h3l2.4 1-2.4 1 2.4 1-2.4 1 2.4 1-2.4 1 2.4 1-2.4 1 2.4 1-2.4 1H5z" fill="#fff"/><path d="M3.2 21.5h3.6" stroke="#f26a1b" stroke-width="2.1" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header class="ribbon">
   <div class="topbar"><div class="wrap">
@@ -899,8 +923,8 @@ a.partner{cursor:pointer}
   <div class="sec-head">
     <span class="kicker" data-en="Selected projects" data-ar="مشاريع مختارة">Selected projects</span>
     <h2 data-en="Trusted on the Kingdom's landmark projects" data-ar="موثوقون في مشاريع المملكة البارزة">Trusted on the Kingdom's landmark projects</h2>
-    <p data-en="Airports, royal palaces, hospitals and hotels — manufacture, installation, programming and maintenance delivered by Shutter Gate teams."
-       data-ar="مطارات وقصور ملكية ومستشفيات وفنادق — تصنيع وتركيب وبرمجة وصيانة نفذتها فرق بوابة الشتر.">Airports, royal palaces, hospitals and hotels — manufacture, installation, programming and maintenance delivered by Shutter Gate teams.</p>
+    <p data-en="Airports, royal palaces, hospitals and hotels — manufacture, installation, programming and maintenance delivered by Shutter Gate teams. Use the buttons on any project for its location, directions, a WhatsApp enquiry or to share it."
+       data-ar="مطارات وقصور ملكية ومستشفيات وفنادق — تصنيع وتركيب وبرمجة وصيانة نفذتها فرق بوابة الشتر. استخدم أزرار أي مشروع لعرض موقعه أو الاتجاهات أو الاستفسار عبر واتساب أو مشاركته.">Airports, royal palaces, hospitals and hotels — manufacture, installation, programming and maintenance delivered by Shutter Gate teams. Use the buttons on any project for its location, directions, a WhatsApp enquiry or to share it.</p>
   </div>
   <div class="grid g3" id="projects-grid"></div>
 </div></section>
@@ -1515,29 +1539,29 @@ var PARTNERS=[
 ];
 
 var PROJECTS=[
- {loc:{en:'Riyadh',ar:'الرياض'},en:'King Khalid International Airport — Terminal 3',ar:'مطار الملك خالد الدولي — الصالة 3',
+ {icon:'sg-plane',sector:{en:'Airport',ar:'مطار'},q:'King Khalid International Airport Terminal 3 Riyadh',loc:{en:'Riyadh',ar:'الرياض'},en:'King Khalid International Airport — Terminal 3',ar:'مطار الملك خالد الدولي — الصالة 3',
   den:'Manufacture and installation of window shutters.',dar:'تصنيع وتركيب شتر نوافذ.'},
- {loc:{en:'Riyadh',ar:'الرياض'},en:'King Khalid International Airport — Terminal 1',ar:'مطار الملك خالد الدولي — الصالة 1',
+ {icon:'sg-plane',sector:{en:'Airport',ar:'مطار'},q:'King Khalid International Airport Terminal 1 Riyadh',loc:{en:'Riyadh',ar:'الرياض'},en:'King Khalid International Airport — Terminal 1',ar:'مطار الملك خالد الدولي — الصالة 1',
   den:'Manufacture and installation of window shutters.',dar:'تصنيع وتركيب شتر نوافذ.'},
- {loc:{en:'Madinah',ar:'المدينة المنورة'},en:'Prince Mohammad Bin Abdulaziz Airport — Terminal 1',ar:'مطار الأمير محمد بن عبدالعزيز — الصالة 1',
+ {icon:'sg-plane',sector:{en:'Airport',ar:'مطار'},q:'Prince Mohammad Bin Abdulaziz Airport Terminal 1 Madinah',loc:{en:'Madinah',ar:'المدينة المنورة'},en:'Prince Mohammad Bin Abdulaziz Airport — Terminal 1',ar:'مطار الأمير محمد بن عبدالعزيز — الصالة 1',
   den:'Manufacture and installation of window shutters.',dar:'تصنيع وتركيب شتر نوافذ.'},
- {loc:{en:'Riyadh',ar:'الرياض'},en:'Prince Palace',ar:'قصر الأمير',
+ {icon:'sg-crown',sector:{en:'Palace',ar:'قصر'},q:'Prince Palace Riyadh',loc:{en:'Riyadh',ar:'الرياض'},en:'Prince Palace',ar:'قصر الأمير',
   den:'Manufacture and installation of window shutters.',dar:'تصنيع وتركيب شتر نوافذ.'},
- {loc:{en:'Jeddah',ar:'جدة'},en:'Al-Salam Royal Palace',ar:'قصر السلام الملكي',
+ {icon:'sg-crown',sector:{en:'Royal palace',ar:'قصر ملكي'},q:'Al-Salam Royal Palace Jeddah',loc:{en:'Jeddah',ar:'جدة'},en:'Al-Salam Royal Palace',ar:'قصر السلام الملكي',
   den:'Installation and maintenance of rolling shutters.',dar:'تركيب وصيانة شتر رول.'},
- {loc:{en:'Riyadh',ar:'الرياض'},en:'Alshumaisy Hospital',ar:'مستشفى الشميسي',
+ {icon:'sg-hospital',sector:{en:'Hospital',ar:'مستشفى'},q:'Alshumaisy Hospital Riyadh',loc:{en:'Riyadh',ar:'الرياض'},en:'Alshumaisy Hospital',ar:'مستشفى الشميسي',
   den:'Manufacture and installation of window shutters.',dar:'تصنيع وتركيب شتر نوافذ.'},
- {loc:{en:'Riyadh',ar:'الرياض'},en:'Madareem Crown Hotel — 5 Stars',ar:'فندق مداريم كراون — 5 نجوم',
+ {icon:'sg-hotel',sector:{en:'Hotel',ar:'فندق'},q:'Madareem Crown Hotel Riyadh',loc:{en:'Riyadh',ar:'الرياض'},en:'Madareem Crown Hotel — 5 Stars',ar:'فندق مداريم كراون — 5 نجوم',
   den:'Automatic door installation.',dar:'تركيب أبواب أوتوماتيكية.'},
- {loc:{en:'Jeddah',ar:'جدة'},en:'Prince Turki Villa',ar:'فيلا الأمير تركي',
+ {icon:'sg-villa',sector:{en:'Villa',ar:'فيلا'},q:'Prince Turki Villa Jeddah',loc:{en:'Jeddah',ar:'جدة'},en:'Prince Turki Villa',ar:'فيلا الأمير تركي',
   den:'Smart home programming.',dar:'برمجة منزل ذكي.'},
- {loc:{en:'Jeddah',ar:'جدة'},en:'Ahmad Saleh Kaki Sons Co. Ltd',ar:'شركة أبناء أحمد صالح كعكي المحدودة',
+ {icon:'sg-company',sector:{en:'Company',ar:'شركة'},q:'Ahmad Saleh Kaki Sons Co Ltd Jeddah',loc:{en:'Jeddah',ar:'جدة'},en:'Ahmad Saleh Kaki Sons Co. Ltd',ar:'شركة أبناء أحمد صالح كعكي المحدودة',
   den:'Manufacture and installation of window shutters.',dar:'تصنيع وتركيب شتر نوافذ.'},
- {loc:{en:'Bahrain',ar:'البحرين'},en:'Paramount Doors',ar:'Paramount Doors',
+ {icon:'sg-bahrain',sector:{en:'International project',ar:'مشروع دولي'},q:'Paramount Doors Bahrain',loc:{en:'Bahrain',ar:'البحرين'},en:'Paramount Doors',ar:'Paramount Doors',
   den:'Installation of shutter systems.',dar:'تركيب أنظمة شتر.'},
- {loc:{en:'Bahrain',ar:'البحرين'},en:'Golden Brown',ar:'Golden Brown',
+ {icon:'sg-bahrain',sector:{en:'International project',ar:'مشروع دولي'},q:'Golden Brown Bahrain',loc:{en:'Bahrain',ar:'البحرين'},en:'Golden Brown',ar:'Golden Brown',
   den:'Installation of shutter systems.',dar:'تركيب أنظمة شتر.'},
- {loc:{en:'Bahrain',ar:'البحرين'},en:'Aluminum Middle East',ar:'Aluminum Middle East',
+ {icon:'sg-bahrain',sector:{en:'International project',ar:'مشروع دولي'},q:'Aluminum Middle East Bahrain',loc:{en:'Bahrain',ar:'البحرين'},en:'Aluminum Middle East',ar:'Aluminum Middle East',
   den:'Installation of shutter systems.',dar:'تركيب أنظمة شتر.'}
 ];
 
@@ -1657,8 +1681,30 @@ function render(){
     return p.url
       ? '<a class="card partner" href="'+p.url+'" target="_blank" rel="noopener" aria-label="'+p.name+' — '+(LANG==='ar'?'زيارة الموقع':'Visit website')+'">'+inner+'</a>'
       : '<article class="card partner">'+inner+'</article>';}).join('');
-  el('projects-grid').innerHTML=PROJECTS.map(function(p){
-    return '<article class="card project"><span class="loc">'+t(p.loc)+'</span><h3>'+t(p)+'</h3><p>'+(LANG==='ar'?p.dar:p.den)+'</p></article>';}).join('');
+  function projectCard(p,idx){
+    var ar=LANG==='ar',q=encodeURIComponent(p.q);
+    var map='https://www.google.com/maps/search/?api=1&query='+q;
+    var dir='https://www.google.com/maps/dir/?api=1&destination='+q;
+    var wa='https://wa.me/966553075340?text='+encodeURIComponent(ar
+      ?'مرحباً بوابة الشتر، أرغب في الاستفسار عن مشروعكم في '+p.ar+' ('+p.loc.ar+') — '+p.dar
+      :'Hello Shutter Gate, I would like to enquire about your project at '+p.en+' ('+p.loc.en+') — '+p.den);
+    function act(cls,href,label,icon){
+      return '<a class="branch-act '+cls+'" href="'+href+'" target="_blank" rel="noopener"'
+        +' aria-label="'+label+' — '+t(p)+'">'
+        +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icon+'"></use></svg>'+label+'</a>';}
+    return '<article class="card project">'
+      +'<div class="project-top"><div><span class="loc">'+t(p.loc)+'</span>'
+      +'<span class="sector">'+t(p.sector)+'</span></div>'
+      +'<a class="project-badge" href="'+map+'" target="_blank" rel="noopener" title="'+(ar?'الموقع':'Location')+' — '+t(p)+'" aria-label="'+(ar?'الموقع':'Location')+' — '+t(p)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+p.icon+'"></use></svg></a></div>'
+      +'<h3>'+t(p)+'</h3><p>'+(ar?p.dar:p.den)+'</p>'
+      +'<div class="branch-acts">'
+      +act('act-map',map,ar?'الموقع':'Location','sg-gmaps')
+      +act('act-dir',dir,ar?'الاتجاهات':'Directions','sg-directions')
+      +act('act-wa',wa,ar?'استفسار واتساب':'WhatsApp enquiry','sg-whatsapp')
+      +'<button type="button" class="branch-act act-share" data-share="'+idx+'" aria-label="'+(ar?'مشاركة':'Share')+' — '+t(p)+'">'
+      +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sg-share"></use></svg><span>'+(ar?'مشاركة':'Share')+'</span></button>'
+      +'</div></article>';}
+  el('projects-grid').innerHTML=PROJECTS.map(projectCard).join('');
   el('branches-grid').innerHTML=BRANCHES.map(function(b){
     var ar=LANG==='ar',q=encodeURIComponent(b.q);
     var map='https://www.google.com/maps/search/?api=1&query='+q;
@@ -1677,7 +1723,7 @@ function render(){
         +'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icon+'"></use></svg>'+label+'</a>';}
     return '<article class="card branch">'
       +'<div class="branch-top"><p class="city">'+t(b.city)+'</p>'
-      +'<span class="branch-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#sg-gmaps"></use></svg></span></div>'
+      +'<a class="branch-pin" href="'+map+'" target="_blank" rel="noopener" title="'+(ar?'الموقع':'Location')+' — '+t(b.city)+'" aria-label="'+(ar?'الموقع':'Location')+' — '+t(b.city)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sg-gmaps"></use></svg></a></div>'
       +'<p class="area">'+t(b.area)+'</p>'+facts
       +'<div class="branch-acts">'
       +act('act-map',map,ar?'الموقع':'Location','sg-gmaps',true)
@@ -1712,8 +1758,7 @@ function render(){
     return p.url
       ? '<a class="logo-strip-item" href="'+p.url+'" target="_blank" rel="noopener" aria-label="'+p.name+' — '+(LANG==='ar'?'زيارة الموقع':'Visit website')+'">'+inner+'</a>'
       : '<a class="logo-strip-item" href="#partners" aria-label="'+p.name+'">'+inner+'</a>';}).join('');
-  el('home-projects').innerHTML=[PROJECTS[0],PROJECTS[2],PROJECTS[4]].map(function(p){
-    return '<article class="card project"><span class="loc">'+t(p.loc)+'</span><h3>'+t(p)+'</h3><p>'+(LANG==='ar'?p.dar:p.den)+'</p></article>';}).join('');
+  el('home-projects').innerHTML=[0,2,4].map(function(i){return projectCard(PROJECTS[i],i);}).join('');
   el('about-stats').innerHTML=TRUST.map(function(s){
     return '<div class="card stat-card"><b>'+s.n+'</b><span>'+t(s)+'</span></div>';}).join('');
   bindDynamic();
@@ -1738,6 +1783,33 @@ function bindDynamic(){
     el('lb-dl-label').textContent=LANG==='ar'?'تحميل الصورة':'Download picture';
     el('lb-close').setAttribute('aria-label',LANG==='ar'?'إغلاق':'Close');
     el('lightbox').classList.add('open');el('lb-close').focus();};
+  var sh=document.querySelectorAll('[data-share]');
+  for(var s=0;s<sh.length;s++)sh[s].onclick=function(){
+    var btn=this,p=PROJECTS[+btn.getAttribute('data-share')],ar=LANG==='ar';
+    var link='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
+    var title=t(p)+' — '+(ar?'بوابة الشتر':'Shutter Gate');
+    var text=(ar
+      ?'مشروع بوابة الشتر: '+p.ar+' ('+p.loc.ar+') — '+p.dar
+      :'Shutter Gate project: '+p.en+' ('+p.loc.en+') — '+p.den);
+    function copied(){
+      var label=btn.querySelector('span'),old=label.textContent;
+      label.textContent=ar?'تم النسخ ✓':'Link copied ✓';
+      setTimeout(function(){label.textContent=old;},2200);}
+    function copyLink(){
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text+'\n'+link;ta.setAttribute('readonly','');
+        ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{if(document.execCommand('copy'))copied();}catch(e){}
+        document.body.removeChild(ta);}
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(text+'\n'+link).then(copied,fallback);
+      else fallback();}
+    if(navigator.share){
+      navigator.share({title:title,text:text,url:link}).catch(function(e){
+        if(!e||e.name!=='AbortError')copyLink();});
+    }else copyLink();};
   var mm=document.querySelectorAll('#mobile-menu a');
   for(var k=0;k<mm.length;k++)mm[k].onclick=function(){el('mobile-menu').classList.remove('open');el('burger').setAttribute('aria-expanded','false');};
 }
